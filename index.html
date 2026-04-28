@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divyesh Sonawane — Product Architect & Transformation Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0a1628;--navy-2:#0f2040;--navy-3:#162d56;
+  --teal:#0bb8a0;--teal-2:#08d4b8;--teal-dim:rgba(11,184,160,0.1);--teal-border:rgba(11,184,160,0.22);
+  --gold:#d4a853;--gold-dim:rgba(212,168,83,0.1);
+  --white:#f0f5fb;--white-2:#c8d8ea;--muted:#5a7a99;
+  --border:rgba(255,255,255,0.06);--card:rgba(15,32,64,0.7);
+  --syne:'Syne',sans-serif;--serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--white);font-family:var(--sans);overflow-x:hidden;cursor:none;}
+
+.cursor{position:fixed;width:10px;height:10px;background:var(--teal);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(11,184,160,0.4);border-radius:50%;pointer-events:none;z-index:9998;transition:width 0.3s,height 0.3s,border-color 0.3s;}
+
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(11,184,160,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(11,184,160,0.025) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0;}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;}
+.orb-1{width:700px;height:700px;background:radial-gradient(circle,rgba(11,184,160,0.07) 0%,transparent 70%);top:-200px;right:-200px;}
+.orb-2{width:500px;height:500px;background:radial-gradient(circle,rgba(11,184,160,0.05) 0%,transparent 70%);bottom:10%;left:-150px;}
+.orb-3{width:400px;height:400px;background:radial-gradient(circle,rgba(212,168,83,0.04) 0%,transparent 70%);top:40%;left:40%;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,22,40,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),#064d43);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--syne);font-weight:800;font-size:14px;color:#fff;}
+.nav-brand-name{font-family:var(--syne);font-weight:700;font-size:16px;color:var(--white);}
+.nav-brand-name span{color:var(--teal);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--teal);}
+.nav-pill{font-size:12px;font-weight:500;color:var(--teal);border:1px solid var(--teal-border);padding:8px 20px;border-radius:100px;text-decoration:none;background:var(--teal-dim);transition:all 0.2s;}
+.nav-pill:hover{background:rgba(11,184,160,0.2);}
+
+section{position:relative;z-index:1;}
+.container{max-width:100%;margin:0;padding:0 48px;}
+.sec-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-eyebrow::before{content:'';width:24px;height:1px;background:var(--teal);}
+.sec-title{font-family:var(--syne);font-weight:800;font-size:clamp(36px,4.5vw,56px);line-height:1.05;letter-spacing:-0.03em;color:var(--white);margin-bottom:20px;}
+.sec-title em{font-family:var(--syne);font-weight:800;font-style:normal;color:var(--teal);}
+.sec-desc{font-size:16px;font-weight:300;color:var(--white-2);line-height:1.8;max-width:620px;}
+
+/* ── ABOUT / HERO ── */
+#about{min-height:100vh;display:flex;align-items:center;padding-top:68px;padding-bottom:0;}
+.about-inner{max-width:100%;margin:0;padding:80px 48px;width:100%;}
+.about-top{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:64px;}
+.about-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:28px;display:flex;align-items:center;gap:12px;}
+.about-eyebrow::before{content:'';width:24px;height:1px;background:var(--teal);}
+.about-name{font-family:var(--syne);font-weight:800;font-size:clamp(52px,7vw,86px);line-height:0.95;letter-spacing:-0.03em;margin-bottom:16px;}
+.about-name em{font-family:var(--syne);font-style:normal;color:var(--white);font-weight:800;}
+.about-role{font-size:17px;font-weight:300;color:var(--white-2);margin-bottom:36px;line-height:1.5;}
+.about-bio{font-size:15px;font-weight:300;color:var(--white-2);line-height:1.85;margin-bottom:36px;}
+.about-bio p+p{margin-top:16px;}
+.about-bio strong{color:var(--white);font-weight:500;}
+
+.quote-block{border-left:2px solid var(--teal);padding:24px 32px;background:var(--teal-dim);border-radius:0 12px 12px 0;margin-bottom:40px;}
+.quote-text{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--white);line-height:1.6;margin-bottom:10px;}
+.quote-attr{font-size:12px;color:var(--teal);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+
+.traits{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.trait{font-size:13px;font-weight:600;font-family:var(--syne);color:var(--white);border:1px solid var(--border);padding:8px 18px;border-radius:100px;background:var(--card);letter-spacing:0.04em;}
+.trait span{color:var(--teal);margin-right:6px;}
+
+.contact-strip{display:flex;flex-direction:column;gap:10px;}
+.contact-item{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--white-2);text-decoration:none;padding:12px 18px;border:1px solid var(--border);border-radius:10px;background:var(--card);transition:all 0.2s;width:fit-content;}
+.contact-item:hover{border-color:var(--teal-border);color:var(--teal);transform:translateX(4px);}
+
+/* ── ABOUT RIGHT ── */
+.about-right{display:flex;flex-direction:column;gap:16px;}
+.credential-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px 28px;transition:border-color 0.2s;display:flex;flex-direction:column;}
+.credential-card:hover{border-color:var(--teal-border);}
+.cred-type{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:10px;}
+.cred-title{font-family:var(--syne);font-weight:700;font-size:15px;margin-bottom:4px;}
+.cred-sub{font-size:13px;color:var(--muted);}
+
+.awards-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px 28px;}
+.awards-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px;}
+.award-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--border);}
+.award-row:last-child{border-bottom:none;padding-bottom:0;}
+.award-yr{font-family:var(--syne);font-weight:700;font-size:12px;color:var(--muted);width:36px;flex-shrink:0;}
+.award-ico{font-size:18px;flex-shrink:0;}
+.award-nm{font-size:13px;font-weight:500;color:var(--white);}
+
+/* ── ABOUT BOTTOM: CAREER TIMELINE ── */
+.career-timeline{border-top:1px solid var(--border);padding-top:64px;}
+.timeline-label{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-bottom:40px;display:flex;align-items:center;gap:12px;}
+.timeline-label::before{content:'';width:24px;height:1px;background:var(--teal);}
+.timeline-track{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:var(--border);border-radius:14px;overflow:hidden;}
+.timeline-node{background:var(--navy);padding:24px 20px;transition:background 0.2s;}
+.timeline-node:hover{background:var(--teal-dim);}
+.timeline-node.active{background:var(--teal-dim);border-bottom:2px solid var(--teal);}
+.timeline-period{font-size:11px;color:var(--teal);font-weight:600;letter-spacing:0.06em;margin-bottom:8px;}
+.timeline-title{font-family:var(--syne);font-weight:700;font-size:13px;margin-bottom:4px;line-height:1.3;}
+.timeline-co{font-size:11px;color:var(--muted);}
+.timeline-arrow{font-size:18px;color:rgba(11,184,160,0.2);margin-top:12px;}
+
+/* ── LISA INTRO ── */
+#lisa{padding:100px 0;border-top:1px solid var(--border);}
+.lisa-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;margin-top:64px;}
+.lisa-pillars{display:flex;flex-direction:column;gap:24px;}
+.lisa-pillar{display:flex;gap:20px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--card);transition:border-color 0.25s;}
+.lisa-pillar:hover{border-color:var(--teal-border);}
+.pillar-num{font-family:var(--syne);font-weight:800;font-size:28px;color:rgba(11,184,160,0.2);flex-shrink:0;width:36px;line-height:1;}
+.pillar-title{font-family:var(--syne);font-weight:700;font-size:14px;margin-bottom:6px;}
+.pillar-body{font-size:13px;color:var(--white-2);line-height:1.7;font-weight:300;}
+
+.lisa-visual{position:relative;display:flex;align-items:center;justify-content:center;}
+.orbit-wrap{position:relative;width:380px;height:380px;}
+.orbit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110px;height:110px;background:linear-gradient(135deg,var(--teal),#064d43);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--syne);font-weight:800;font-size:20px;color:#fff;box-shadow:0 0 80px rgba(11,184,160,0.25);z-index:2;}
+.orbit-center-sub{font-size:9px;font-weight:400;letter-spacing:0.1em;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-top:4px;}
+.orbit-ring{position:absolute;top:50%;left:50%;border:1px dashed rgba(11,184,160,0.12);border-radius:50%;transform:translate(-50%,-50%);}
+.ring-1{width:210px;height:210px;animation:spin 20s linear infinite;}
+.ring-2{width:310px;height:310px;animation:spin 32s linear infinite reverse;}
+.ring-3{width:380px;height:380px;animation:spin 45s linear infinite;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.odot{position:absolute;width:62px;height:62px;background:var(--navy-2);border:1px solid var(--teal-border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-direction:column;gap:2px;padding:4px;}
+
+/* ── IMPACT ── */
+#impact{padding:100px 0;border-top:1px solid var(--border);}
+.impact-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border-radius:16px;overflow:hidden;margin-top:64px;}
+.impact-cell{background:var(--navy);padding:40px 28px;transition:background 0.2s;}
+.impact-cell:hover{background:var(--teal-dim);}
+.impact-num{font-family:var(--syne);font-weight:800;font-size:44px;color:var(--teal);line-height:1;margin-bottom:10px;letter-spacing:-0.02em;}
+.impact-label{font-size:13px;color:var(--white-2);line-height:1.5;font-weight:300;}
+.impact-sub{font-size:11px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:0.08em;}
+
+/* ── AGENTS ── */
+#agents{padding:100px 0;border-top:1px solid var(--border);}
+.agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);border-radius:16px;overflow:hidden;margin-top:48px;}
+.agent-card{background:var(--navy);padding:32px 28px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+.agent-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.agent-card:hover::after,.agent-card.active::after{transform:scaleX(1);}
+.agent-card:hover,.agent-card.active{background:rgba(11,184,160,0.06);}
+.agent-card-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;border:1px solid var(--border);}
+.agent-card-name{font-family:var(--syne);font-weight:700;font-size:14px;margin-bottom:8px;}
+.agent-card-tagline{font-size:12px;color:var(--muted);line-height:1.5;}
+
+.agent-detail{margin-top:2px;background:var(--navy-2);border-radius:0 0 16px 16px;padding:56px;display:none;animation:slideDown 0.35s cubic-bezier(0.16,1,0.3,1);border:1px solid var(--border);border-top:none;}
+.agent-detail.open{display:block;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;}
+.detail-header{grid-column:1/-1;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;}
+.detail-title{font-family:var(--syne);font-weight:800;font-size:30px;letter-spacing:-0.02em;}
+.detail-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.detail-close:hover{border-color:var(--teal-border);color:var(--teal);}
+.detail-problem{grid-column:1/-1;background:rgba(10,22,40,0.6);border:1px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:8px;}
+.detail-problem-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600;}
+.detail-problem-text{font-size:15px;color:var(--white-2);line-height:1.7;font-weight:300;}
+.detail-col-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);margin-bottom:16px;font-weight:600;}
+.detail-col-body{font-size:14px;color:var(--white-2);line-height:1.8;font-weight:300;}
+.detail-bullets{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.detail-bullets li{font-size:14px;color:var(--white-2);line-height:1.6;padding-left:18px;position:relative;font-weight:300;}
+.detail-bullets li::before{content:'▸';position:absolute;left:0;color:var(--teal);font-size:10px;top:4px;}
+.detail-bullets li strong{color:var(--white);font-weight:500;}
+.detail-outcome{background:linear-gradient(135deg,rgba(11,184,160,0.08),rgba(11,184,160,0.03));border:1px solid var(--teal-border);border-radius:12px;padding:24px 28px;}
+.outcome-num{font-family:var(--syne);font-weight:800;font-size:36px;color:var(--teal);line-height:1;margin-bottom:6px;}
+.outcome-label{font-size:13px;color:var(--white-2);font-weight:300;line-height:1.5;}
+
+/* ── PERSONAS ── */
+#personas{padding:100px 0;border-top:1px solid var(--border);}
+.personas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;}
+.persona-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;transition:all 0.3s;}
+.persona-card:hover{border-color:var(--teal-border);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.3);}
+.persona-icon{font-size:36px;margin-bottom:20px;}
+.persona-name{font-family:var(--syne);font-weight:700;font-size:18px;margin-bottom:6px;}
+.persona-role{font-size:12px;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:20px;font-weight:500;}
+.persona-needs{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.persona-needs li{font-size:13px;color:var(--white-2);padding-left:16px;position:relative;font-weight:300;}
+.persona-needs li::before{content:'·';position:absolute;left:4px;color:var(--teal);}
+
+/* ── PROGRAMS ── */
+#programs{padding:100px 0;border-top:1px solid var(--border);}
+.programs-inner{margin-top:64px;}
+.programs-statement{font-family:var(--serif);font-style:italic;font-size:clamp(22px,3vw,34px);color:var(--white-2);line-height:1.5;max-width:800px;margin-bottom:64px;}
+.programs-statement strong{color:var(--white);font-style:normal;font-family:var(--syne);font-weight:800;}
+.programs-two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.programs-track{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px;transition:border-color 0.2s;}
+.programs-track:hover{border-color:var(--teal-border);}
+.track-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+.track-label.commercial{color:var(--teal);}
+.track-label.transform{color:var(--gold);}
+.track-title{font-family:var(--syne);font-weight:800;font-size:48px;color:var(--white);line-height:1;margin-bottom:12px;}
+.track-subtitle{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+.track-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.track-tag{font-size:12px;color:var(--white-2);border:1px solid var(--border);padding:6px 14px;border-radius:100px;background:rgba(10,22,40,0.4);}
+
+/* ── FOOTER ── */
+footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;}
+.footer-brand{font-family:var(--syne);font-weight:700;font-size:14px;color:var(--muted);}
+.footer-brand span{color:var(--teal);}
+.footer-note{font-size:12px;color:var(--muted);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+
+/* ── TABLET ── */
+@media(max-width:1024px){
+  nav{padding:0 24px;}
+  .nav-links{display:none;}
+  .about-inner,.container{padding-left:24px;padding-right:24px;}
+  .lisa-grid,.programs-two-col{grid-template-columns:1fr;gap:40px;}
+  .timeline-track{grid-template-columns:repeat(3,1fr);}
+  .agents-grid,.personas-grid{grid-template-columns:repeat(2,1fr);}
+  .impact-row{grid-template-columns:repeat(3,1fr);}
+  .detail-grid{grid-template-columns:1fr;}
+  .agent-detail{padding:32px;}
+  footer{flex-direction:column;gap:12px;text-align:center;padding:24px;}
+}
+
+/* ── MOBILE ── */
+@media(max-width:680px){
+  /* Hide cursor on touch */
+  .cursor,.cursor-ring{display:none;}
+
+  /* Nav */
+  nav{padding:0 20px;height:60px;}
+  .nav-brand-name{font-size:14px;}
+  .nav-pill{font-size:11px;padding:6px 14px;}
+
+  /* About section */
+  #about{padding-top:60px;}
+  .about-inner{padding:40px 20px 32px;}
+
+  /* Name + photo row — stack vertically, photo on top centered */
+  div[style*="display:flex;align-items:flex-start;justify-content:space-between;gap:40px"]{
+    flex-direction:column-reverse!important;
+    align-items:center!important;
+    gap:24px!important;
+  }
+
+  /* Photo centered */
+  div[style*="flex-shrink:0"]{
+    align-self:center;
+  }
+
+  /* Name */
+  .about-name{font-size:40px!important;white-space:normal!important;text-align:center;}
+  .about-eyebrow{justify-content:center;}
+
+  /* Contact links — stack vertically */
+  div[style*="display:flex;gap:20px;align-items:center;flex-wrap:wrap"]{
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:10px!important;
+  }
+  /* Hide pipe separators on mobile */
+  span[style*="color:var(--border);font-size:18px"]{display:none!important;}
+
+  /* Bio */
+  .about-bio{font-size:14px;}
+
+  /* Quote */
+  .quote-block{padding:18px 20px;}
+  .quote-text{font-size:16px;}
+
+  /* Credentials grid — single column */
+  div[style*="grid-template-columns:1fr 1fr 1fr"]{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:12px!important;
+  }
+
+  /* Career timeline — single column */
+  .career-timeline{padding-top:40px;}
+  .timeline-track{grid-template-columns:1fr!important;}
+  .timeline-node{padding:16px 18px;}
+  #careerDetail{padding:24px 20px!important;}
+  /* Career detail bullets — single column on mobile */
+  #careerDetail ul[style*="grid-template-columns:1fr 1fr"]{
+    grid-template-columns:1fr!important;
+  }
+
+  /* Sections */
+  #lisa,#impact,#agents,#personas,#programs{padding:72px 0;}
+  .container{padding:0 20px;}
+
+  /* Section titles */
+  .sec-title{font-size:28px!important;}
+
+  /* LISA orbit — shrink */
+  .orbit-wrap{width:260px!important;height:260px!important;}
+  .orbit-center{width:80px!important;height:80px!important;font-size:14px!important;border-radius:16px!important;}
+  .ring-1{width:150px!important;height:150px!important;}
+  .ring-2{width:220px!important;height:220px!important;}
+  .ring-3{width:260px!important;height:260px!important;}
+  .odot{width:48px!important;height:48px!important;font-size:14px!important;}
+  .odot span:last-child{font-size:7px!important;}
+  .lisa-visual{margin:0 auto;}
+
+  /* Impact — 2 columns */
+  .impact-row{grid-template-columns:1fr 1fr!important;}
+  .impact-num{font-size:32px!important;}
+  .impact-cell{padding:24px 16px;}
+
+  /* Agents — single column */
+  .agents-grid{grid-template-columns:1fr!important;}
+  .agent-card{padding:24px 20px;}
+  .agent-detail{padding:24px 20px!important;}
+  .detail-grid{grid-template-columns:1fr!important;gap:24px!important;}
+
+  /* Personas — single column */
+  .personas-grid{grid-template-columns:1fr!important;}
+
+  /* Programs */
+  .programs-two-col{grid-template-columns:1fr!important;}
+  .track-title{font-size:36px!important;}
+  .programs-statement{font-size:18px!important;}
+
+  /* Footer */
+  footer{padding:24px 20px;flex-direction:column;gap:10px;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="bg-grid"></div>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#about">
+    <div class="nav-logo-mark">DS</div>
+    <div class="nav-brand-name">Divyesh<span>.</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#lisa">LISA</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#personas">Personas</a></li>
+    <li><a href="#programs">Programs</a></li>
+  </ul>
+  <a class="nav-pill" href="mailto:divyeshsonawane18@gmail.com">Get in touch →</a>
+</nav>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+      <div class="about-inner">
+    <div class="about-top">
+      <div class="reveal" style="grid-column:1/-1;">
+
+        <!-- NAME + PHOTO ROW -->
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:40px;margin-bottom:8px;">
+          <div style="flex:1;">
+            <div class="about-eyebrow">Product Architect & Transformation Leader</div>
+            <div class="about-name" style="white-space:nowrap;font-family:var(--syne);font-weight:800;font-style:normal;">Divyesh Sonawane.</div>
+            <!-- CONTACT ROW -->
+            <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:20px;margin-bottom:36px;">
+              <a href="mailto:divyeshsonawane18@gmail.com" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--white-2);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--teal)'" onmouseout="this.style.color='var(--white-2)'">
+                <span style="color:var(--teal);">✉</span> divyeshsonawane18@gmail.com
+              </a>
+              <span style="color:var(--border);font-size:18px;">|</span>
+              <a href="tel:+918600212618" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--white-2);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--teal)'" onmouseout="this.style.color='var(--white-2)'">
+                <span style="color:var(--teal);">✆</span> +91 8600212618
+              </a>
+              <span style="color:var(--border);font-size:18px;">|</span>
+              <a href="https://www.linkedin.com/in/divyesh-sonawane-90a137111/" target="_blank" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--white-2);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--teal)'" onmouseout="this.style.color='var(--white-2)'">
+                <span style="color:var(--teal);font-weight:700;">in</span> linkedin.com/in/divyesh-sonawane
+              </a>
+            </div>
+          </div>
+          <!-- ROBOT WOMAN -->
+          <div style="flex-shrink:0;">
+            <div style="width:150px;height:180px;border-radius:16px;overflow:hidden;border:2px solid var(--teal-border);box-shadow:0 0 40px rgba(11,184,160,0.2);background:linear-gradient(160deg,#0a1628,#0f2040);">
+              <svg viewBox="0 0 150 180" xmlns="http://www.w3.org/2000/svg" width="150" height="180">
+                <!-- Background glow -->
+                <defs>
+                  <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+                    <stop offset="0%" stop-color="#0bb8a0" stop-opacity="0.15"/>
+                    <stop offset="100%" stop-color="#0a1628" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1a3a5c"/>
+                    <stop offset="100%" stop-color="#0f2040"/>
+                  </linearGradient>
+                  <linearGradient id="faceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#c8d8ea"/>
+                    <stop offset="100%" stop-color="#a0b8cc"/>
+                  </linearGradient>
+                  <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1e3a5f"/>
+                    <stop offset="100%" stop-color="#0a1628"/>
+                  </linearGradient>
+                  <filter id="blur2">
+                    <feGaussianBlur stdDeviation="2"/>
+                  </filter>
+                </defs>
+                <!-- Background -->
+                <rect width="150" height="180" fill="#0a1628"/>
+                <ellipse cx="75" cy="72" rx="60" ry="60" fill="url(#glow)"/>
+                <!-- Grid lines background -->
+                <line x1="0" y1="60" x2="150" y2="60" stroke="rgba(11,184,160,0.05)" stroke-width="1"/>
+                <line x1="0" y1="90" x2="150" y2="90" stroke="rgba(11,184,160,0.05)" stroke-width="1"/>
+                <line x1="0" y1="120" x2="150" y2="120" stroke="rgba(11,184,160,0.05)" stroke-width="1"/>
+                <line x1="50" y1="0" x2="50" y2="180" stroke="rgba(11,184,160,0.05)" stroke-width="1"/>
+                <line x1="100" y1="0" x2="100" y2="180" stroke="rgba(11,184,160,0.05)" stroke-width="1"/>
+
+                <!-- Neck -->
+                <rect x="65" y="88" width="20" height="14" rx="4" fill="#b0c8dc"/>
+                <!-- Neck lines -->
+                <line x1="65" y1="92" x2="85" y2="92" stroke="rgba(11,184,160,0.4)" stroke-width="0.8"/>
+                <line x1="65" y1="96" x2="85" y2="96" stroke="rgba(11,184,160,0.4)" stroke-width="0.8"/>
+
+                <!-- HEAD -->
+                <ellipse cx="75" cy="68" rx="28" ry="30" fill="url(#faceGrad)"/>
+                <!-- Face shine -->
+                <ellipse cx="68" cy="58" rx="10" ry="8" fill="rgba(255,255,255,0.08)"/>
+                <!-- Face panel lines -->
+                <line x1="75" y1="42" x2="75" y2="96" stroke="rgba(11,184,160,0.15)" stroke-width="0.5"/>
+                <line x1="48" y1="68" x2="102" y2="68" stroke="rgba(11,184,160,0.15)" stroke-width="0.5"/>
+
+                <!-- EYE SOCKETS -->
+                <ellipse cx="62" cy="63" rx="9" ry="7" fill="#0a1628"/>
+                <ellipse cx="88" cy="63" rx="9" ry="7" fill="#0a1628"/>
+                <!-- EYES — glowing teal -->
+                <ellipse cx="62" cy="63" rx="6" ry="5" fill="#0bb8a0" opacity="0.9"/>
+                <ellipse cx="88" cy="63" rx="6" ry="5" fill="#0bb8a0" opacity="0.9"/>
+                <!-- Eye highlights -->
+                <ellipse cx="59" cy="61" rx="2" ry="1.5" fill="rgba(255,255,255,0.7)"/>
+                <ellipse cx="85" cy="61" rx="2" ry="1.5" fill="rgba(255,255,255,0.7)"/>
+                <!-- Eye inner dot -->
+                <circle cx="62" cy="63" r="2" fill="#064d43"/>
+                <circle cx="88" cy="63" r="2" fill="#064d43"/>
+                <!-- Eye glow -->
+                <ellipse cx="62" cy="63" rx="8" ry="6" fill="none" stroke="#0bb8a0" stroke-width="0.8" opacity="0.5"/>
+                <ellipse cx="88" cy="63" rx="8" ry="6" fill="none" stroke="#0bb8a0" stroke-width="0.8" opacity="0.5"/>
+
+                <!-- NOSE -->
+                <path d="M75 67 L72 74 L78 74" fill="none" stroke="rgba(11,184,160,0.4)" stroke-width="1" stroke-linejoin="round"/>
+
+                <!-- MOUTH — subtle LED strip -->
+                <rect x="65" y="78" width="20" height="3" rx="1.5" fill="#0a1628"/>
+                <rect x="67" y="78.5" width="16" height="2" rx="1" fill="#0bb8a0" opacity="0.8"/>
+
+                <!-- EARPIECES -->
+                <rect x="44" y="60" width="6" height="16" rx="3" fill="#b0c8dc"/>
+                <rect x="46" y="63" width="2" height="4" rx="1" fill="#0bb8a0" opacity="0.8"/>
+                <rect x="100" y="60" width="6" height="16" rx="3" fill="#b0c8dc"/>
+                <rect x="102" y="63" width="2" height="4" rx="1" fill="#0bb8a0" opacity="0.8"/>
+
+                <!-- HAIR — geometric panels -->
+                <path d="M47 60 Q48 35 75 33 Q102 35 103 60 Q95 45 75 44 Q55 45 47 60Z" fill="#0f2040"/>
+                <!-- Hair highlights -->
+                <path d="M55 52 Q65 44 75 43" stroke="#0bb8a0" stroke-width="0.8" fill="none" opacity="0.4"/>
+                <path d="M95 52 Q85 44 75 43" stroke="#0bb8a0" stroke-width="0.8" fill="none" opacity="0.4"/>
+
+                <!-- BODY / TORSO -->
+                <path d="M30 180 L30 115 Q30 102 45 100 L65 98 L75 102 L85 98 L105 100 Q120 102 120 115 L120 180Z" fill="url(--bodyGrad)" />
+                <path d="M30 180 L30 115 Q30 102 45 100 L65 98 L75 102 L85 98 L105 100 Q120 102 120 115 L120 180Z" fill="#0f2040"/>
+
+                <!-- CHEST PANEL -->
+                <rect x="55" y="108" width="40" height="30" rx="6" fill="#0a1628" stroke="rgba(11,184,160,0.3)" stroke-width="1"/>
+                <!-- Chest panel UI elements -->
+                <circle cx="68" cy="118" r="4" fill="none" stroke="#0bb8a0" stroke-width="1.5"/>
+                <circle cx="68" cy="118" r="2" fill="#0bb8a0" opacity="0.6"/>
+                <circle cx="82" cy="118" r="4" fill="none" stroke="#0bb8a0" stroke-width="1.5"/>
+                <circle cx="82" cy="118" r="2" fill="#0bb8a0" opacity="0.4"/>
+                <rect x="60" y="126" width="30" height="2" rx="1" fill="rgba(11,184,160,0.6)"/>
+                <rect x="60" y="130" width="20" height="2" rx="1" fill="rgba(11,184,160,0.3)"/>
+
+                <!-- SHOULDERS -->
+                <ellipse cx="38" cy="105" rx="12" ry="10" fill="#162d56" stroke="rgba(11,184,160,0.2)" stroke-width="1"/>
+                <ellipse cx="112" cy="105" rx="12" ry="10" fill="#162d56" stroke="rgba(11,184,160,0.2)" stroke-width="1"/>
+
+                <!-- COLLAR / NECK PLATE -->
+                <path d="M55 98 Q75 94 95 98 L90 104 Q75 100 60 104Z" fill="#1e3a5f" stroke="rgba(11,184,160,0.3)" stroke-width="0.8"/>
+
+                <!-- Ambient scan line -->
+                <rect x="30" y="145" width="90" height="1" rx="0.5" fill="rgba(11,184,160,0.1)"/>
+
+                <!-- Corner UI decorations -->
+                <path d="M5 5 L5 15 L15 5Z" fill="none" stroke="rgba(11,184,160,0.3)" stroke-width="1"/>
+                <path d="M145 5 L145 15 L135 5Z" fill="none" stroke="rgba(11,184,160,0.3)" stroke-width="1"/>
+                <path d="M5 175 L5 165 L15 175Z" fill="none" stroke="rgba(11,184,160,0.3)" stroke-width="1"/>
+                <path d="M145 175 L145 165 L135 175Z" fill="none" stroke="rgba(11,184,160,0.3)" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIO -->
+        <div class="about-bio" style="margin-bottom:32px;">
+          <p>I build things that matter and make sure they actually work on the ground. Over the past 7 years, I have led large-scale transformation programs, built AI platforms from zero to production, and managed delivery across complex, multi-stakeholder environments where the mandate was rarely clear and the playbook did not exist.</p>
+          <p>My career has an unusual arc — I started as an <strong>Instrumentation & Control engineer</strong>, commissioning automation systems on cement, steel, and power plant floors. That foundation shaped how I think: in systems, in failure modes, in outcomes. I moved into product and program leadership, and for the last 4 years I have been the architect behind <strong>LISA</strong> — a multi-agent AI platform serving global pharma operations.</p>
+          <p>I manage 15 concurrent transformation programs across 8 enterprise clients and 7 internal engagements. I have trained 5,000+ people on new ways of working. I have earned four consecutive annual awards at Indegene. And I am still the person who will roll up his sleeves and fix what is broken when it needs fixing.</p>
+        </div>
+
+        <!-- QUOTE — full width, one row -->
+        <div class="quote-block" style="margin-bottom:48px;">
+          <div class="quote-text">"Technology doesn't transform organisations. People do. Technology just removes the excuse not to."</div>
+          <div class="quote-attr">— Divyesh Sonawane</div>
+        </div>
+
+        <!-- CREDENTIALS + AWARDS ROW -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:0;">
+          <div class="credential-card">
+            <div class="cred-type">Education</div>
+            <div class="cred-title">MBA: Business Design & Innovation</div>
+            <div class="cred-sub">Welingkar Institute of Management, Bangalore · 2019–2021 · CGPA 8.2</div>
+            <div style="margin-top:12px;font-size:12px;color:var(--white-2);line-height:1.7;font-weight:300;">A management programme that applies design thinking to business strategy and innovation. Trains managers to approach complex problems with a human-centred mindset — from identifying opportunity to building business models and executing at scale. Focus areas: Design Thinking, Strategy, UX, and Technology.</div>
+          </div>
+          <div class="credential-card">
+            <div class="cred-type">Engineering</div>
+            <div class="cred-title">BE: Instrumentation & Control</div>
+            <div class="cred-sub">D.Y. Patil College of Engineering, Pune · 2012–2016 · First Class</div>
+            <div style="margin-top:12px;font-size:12px;color:var(--white-2);line-height:1.7;font-weight:300;">A discipline focused on the design, calibration, and operation of automated systems that measure and control industrial processes. Covers sensors, PLCs, VFDs, process control, and systems integration — the foundation for understanding how large-scale manufacturing and industrial operations actually work.</div>
+          </div>
+          <div class="awards-card">
+            <div class="awards-label">✦ Annual Recognition — Indegene Ltd</div>
+            <div class="award-row"><div class="award-yr">2022</div><div class="award-ico">🏆</div><div><div class="award-nm">Excellence Award</div></div></div>
+            <div class="award-row"><div class="award-yr">2023</div><div class="award-ico">🏆</div><div><div class="award-nm">Excellence Award</div></div></div>
+            <div class="award-row"><div class="award-yr">2024</div><div class="award-ico">💡</div><div><div class="award-nm">Innovator of the Year</div></div></div>
+            <div class="award-row"><div class="award-yr">2025</div><div class="award-ico">🌟</div><div><div class="award-nm">Capability Builder Award</div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CAREER TIMELINE -->
+    <div class="career-timeline reveal">
+      <div class="timeline-label">Career Journey — click any role to expand</div>
+      <div class="timeline-track">
+        <div class="timeline-node" onclick="toggleCareer(0)">
+          <div class="timeline-period">2017 – 2018</div>
+          <div class="timeline-title">Customer Support Engineer</div>
+          <div class="timeline-co">Hitachi Hi-Rel Power Electronics</div>
+          <div class="timeline-arrow">→</div>
+        </div>
+        <div class="timeline-node" onclick="toggleCareer(1)">
+          <div class="timeline-period">2018 – 2019</div>
+          <div class="timeline-title">Strategic Account Manager</div>
+          <div class="timeline-co">eClinicalWorks Pvt Ltd</div>
+          <div class="timeline-arrow">→</div>
+        </div>
+        <div class="timeline-node" onclick="toggleCareer(2)">
+          <div class="timeline-period">2021</div>
+          <div class="timeline-title">ServiceNow Associate Consultant</div>
+          <div class="timeline-co">Infosys Ltd</div>
+          <div class="timeline-arrow">→</div>
+        </div>
+        <div class="timeline-node" onclick="toggleCareer(3)">
+          <div class="timeline-period">2021 – 2023</div>
+          <div class="timeline-title">Senior Product Analyst</div>
+          <div class="timeline-co">Indegene Ltd</div>
+          <div class="timeline-arrow">→</div>
+        </div>
+        <div class="timeline-node" onclick="toggleCareer(4)">
+          <div class="timeline-period">2023 – 2025</div>
+          <div class="timeline-title">Product Lead – GenAI Products</div>
+          <div class="timeline-co">Indegene Ltd</div>
+          <div class="timeline-arrow">→</div>
+        </div>
+        <div class="timeline-node" onclick="toggleCareer(5)" style="background:var(--teal-dim);border-left:2px solid var(--teal);">
+          <div class="timeline-period" style="color:var(--teal);">2026 – Present</div>
+          <div class="timeline-title">Associate Manager</div>
+          <div class="timeline-co" style="color:var(--teal);">Commercial AI & Transform AI · Indegene Ltd</div>
+          <div class="timeline-arrow" style="color:var(--teal);opacity:1;">★</div>
+        </div>
+      </div>
+      <!-- Career detail panel -->
+      <div id="careerDetail" style="display:none;margin-top:2px;background:var(--navy-2);border:1px solid var(--border);border-top:none;border-radius:0 0 14px 14px;padding:40px 48px;animation:slideDown 0.35s cubic-bezier(0.16,1,0.3,1);">
+        <div id="careerDetailContent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LISA ── -->
+<section id="lisa">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">The Platform I Built</div>
+      <h2 class="sec-title" style="font-family:var(--syne);font-weight:800;color:var(--white);">Meet LISA — <span style="color:var(--teal);font-family:var(--syne);font-weight:800;font-style:normal;">Super Agent.</span></h2>
+      <p class="sec-desc">Liaison Intelligence Super Agent. A Digital Workforce of 8 specialised AI agents built for global pharma brand operations. Not a chatbot. Not a dashboard. A system that works.</p>
+    </div>
+    <div class="lisa-grid">
+      <div class="lisa-pillars reveal reveal-delay-1">
+        <div class="lisa-pillar">
+          <div class="pillar-num">01</div>
+          <div><div class="pillar-title">Orchestrated Intelligence</div><div class="pillar-body">A Super Agent orchestrator routes every task to the right specialised agent automatically. No manual switching, no context loss. Each agent owns its domain completely.</div></div>
+        </div>
+        <div class="lisa-pillar">
+          <div class="pillar-num">02</div>
+          <div><div class="pillar-title">Context-Aware by Design</div><div class="pillar-body">LISA maintains structured memory across 5 intelligence layers — User, Brand, Country, Performance, and Engagement — so every response is personalised and relevant to the person asking.</div></div>
+        </div>
+        <div class="lisa-pillar">
+          <div class="pillar-num">03</div>
+          <div><div class="pillar-title">Built-in Guardrails</div><div class="pillar-body">Every agent operates within defined boundaries. LISA only answers from verified knowledge sources, flags uncertainty, and never fabricates. Reliability is non-negotiable in pharma operations.</div></div>
+        </div>
+        <div class="lisa-pillar">
+          <div class="pillar-num">04</div>
+          <div><div class="pillar-title">Self-Improving Over Time</div><div class="pillar-body">A three-pipeline feedback architecture — preference memory, prompt tuning, and persona divergence detection — makes LISA sharper with every interaction, without human intervention.</div></div>
+        </div>
+      </div>
+      <div class="lisa-visual reveal reveal-delay-2">
+        <div class="orbit-wrap">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="orbit-ring ring-3"></div>
+          <div class="orbit-center">LISA<div class="orbit-center-sub">Super Agent</div></div>
+          <div class="odot" style="top:4%;left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;">
+            <span>📋</span><span style="font-size:8px;color:var(--teal);font-family:var(--syne);font-weight:600;white-space:nowrap;">Briefing</span>
+          </div>
+          <div class="odot" style="top:24%;right:0%;transform:translateY(-50%);flex-direction:column;gap:2px;">
+            <span>💬</span><span style="font-size:8px;color:var(--teal);font-family:var(--syne);font-weight:600;white-space:nowrap;">Query</span>
+          </div>
+          <div class="odot" style="bottom:24%;right:0%;transform:translateY(50%);flex-direction:column;gap:2px;">
+            <span>📊</span><span style="font-size:8px;color:var(--teal);font-family:var(--syne);font-weight:600;white-space:nowrap;">Insights</span>
+          </div>
+          <div class="odot" style="bottom:4%;left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;">
+            <span>🤝</span><span style="font-size:8px;color:var(--teal);font-family:var(--syne);font-weight:600;white-space:nowrap;">Collab</span>
+          </div>
+          <div class="odot" style="bottom:24%;left:0%;transform:translateY(50%);flex-direction:column;gap:2px;">
+            <span>⚠️</span><span style="font-size:8px;color:var(--gold);font-family:var(--syne);font-weight:600;white-space:nowrap;">Risk</span>
+          </div>
+          <div class="odot" style="top:24%;left:0%;transform:translateY(-50%);flex-direction:column;gap:2px;">
+            <span>🔺</span><span style="font-size:8px;color:var(--gold);font-family:var(--syne);font-weight:600;white-space:nowrap;">Escalation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT ── -->
+<section id="impact">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">Measurable Outcomes</div>
+      <h2 class="sec-title">Numbers that <em>prove it.</em></h2>
+      <p class="sec-desc">Every number below is real. No rounding for optics, no estimated ranges. This is what LISA has delivered across 15 programs.</p>
+    </div>
+    <div class="impact-row reveal reveal-delay-1">
+      <div class="impact-cell">
+        <div class="impact-num">$2.5M+</div>
+        <div class="impact-label">Measurable business impact across all programs</div>
+        <div class="impact-sub">Quantified</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num">2.7×</div>
+        <div class="impact-label">Revenue growth through AI-enabled workflow transformation</div>
+        <div class="impact-sub">Platform-wide</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num">37%</div>
+        <div class="impact-label">Reduction in manual operational effort across client teams</div>
+        <div class="impact-sub">Avg. across deployments</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num">~20%</div>
+        <div class="impact-label">Operational efficiency gain on internal transformation program</div>
+        <div class="impact-sub">Target: 30%</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-num">5,000+</div>
+        <div class="impact-label">People trained on new AI-enabled ways of working</div>
+        <div class="impact-sub">Across 15 programs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AGENTS ── -->
+<section id="agents">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">The Digital Workforce</div>
+      <h2 class="sec-title">8 Agents. <em>One Platform.</em></h2>
+      <p class="sec-desc">Click any agent to see the business problem it solves, how it works, and the outcomes it delivers. All written for business leaders — not engineers.</p>
+    </div>
+    <div class="agents-grid reveal reveal-delay-1" id="agentsGrid">
+      <div class="agent-card" onclick="toggleAgent(0)">
+        <div class="agent-card-icon" style="background:rgba(11,184,160,0.08);border-color:var(--teal-border)">📋</div>
+        <div class="agent-card-name">Briefing Intelligence</div>
+        <div class="agent-card-tagline">Turns conversations into structured, complete briefs — hands-free.</div>
+      </div>
+      <div class="agent-card" onclick="toggleAgent(1)">
+        <div class="agent-card-icon" style="background:rgba(11,184,160,0.08);border-color:var(--teal-border)">💬</div>
+        <div class="agent-card-name">Query Resolution</div>
+        <div class="agent-card-tagline">Answers brand and playbook questions conversationally, from verified sources only.</div>
+      </div>
+      <div class="agent-card" onclick="toggleAgent(2)">
+        <div class="agent-card-icon" style="background:rgba(11,184,160,0.08);border-color:var(--teal-border)">📊</div>
+        <div class="agent-card-name">Data Insights</div>
+        <div class="agent-card-tagline">Ask any project question in plain language. Get instant, accurate answers.</div>
+      </div>
+      <div class="agent-card" onclick="toggleAgent(3)">
+        <div class="agent-card-icon" style="background:rgba(11,184,160,0.08);border-color:var(--teal-border)">🤝</div>
+        <div class="agent-card-name">Collaboration Intelligence</div>
+        <div class="agent-card-tagline">Summarises threads, surfaces sentiment, and predicts next actions.</div>
+      </div>
+      <div class="agent-card" onclick="toggleAgent(4)">
+        <div class="agent-card-icon" style="background:rgba(212,168,83,0.1);border-color:rgba(212,168,83,0.3)">⚠️</div>
+        <div class="agent-card-name">Risk & Alerting</div>
+        <div class="agent-card-tagline">Sends intelligent engagement and risk alerts before problems escalate.</div>
+      </div>
+      <div class="agent-card" onclick="toggleAgent(5)">
+        <div class="agent-card-icon" style="background:rgba(212,168,83,0.1);border-color:rgba(212,168,83,0.3)">🔺</div>
+        <div class="agent-card-name">Escalation Management</div>
+        <div class="agent-card-tagline">Auto-generates RCAs so teams can act fast when things go wrong.</div>
+      </div>
+      <div class="agent-card" onclick="toggleAgent(6)">
+        <div class="agent-card-icon" style="background:rgba(11,184,160,0.08);border-color:var(--teal-border)">🎓</div>
+        <div class="agent-card-name">Onboarding Intelligence</div>
+        <div class="agent-card-tagline">AI-powered training with avatar-led modules and built-in assessments.</div>
+      </div>
+      <div class="agent-card" onclick="toggleAgent(7)">
+        <div class="agent-card-icon" style="background:rgba(11,184,160,0.08);border-color:var(--teal-border)">⚡</div>
+        <div class="agent-card-name">Workflow Execution</div>
+        <div class="agent-card-tagline">One voice or chat instruction. LISA completes the task end to end.</div>
+      </div>
+    </div>
+    <div class="agent-detail" id="agentDetail">
+      <div class="detail-grid" id="detailContent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PERSONAS ── -->
+<section id="personas">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">Who LISA Serves</div>
+      <h2 class="sec-title">Built for <em>four personas.</em></h2>
+      <p class="sec-desc">LISA doesn't serve everyone the same way. Each persona gets a tailored intelligence layer — the right information, the right agent, at the right moment.</p>
+    </div>
+    <div class="personas-grid reveal reveal-delay-1">
+      <div class="persona-card">
+        <div class="persona-icon">🔗</div>
+        <div class="persona-name">Liaisons</div>
+        <div class="persona-role">Primary Persona</div>
+        <ul class="persona-needs">
+          <li>Brief hands-free via voice agent</li>
+          <li>Resolve brand queries instantly</li>
+          <li>Track project status without chasing</li>
+          <li>Get risk alerts before escalation</li>
+          <li>Complete workflow tasks via single instruction</li>
+        </ul>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">🎯</div>
+        <div class="persona-name">Project Managers</div>
+        <div class="persona-role">Delivery Owners</div>
+        <ul class="persona-needs">
+          <li>Monitor 100+ project metrics via natural language</li>
+          <li>Receive weekly risk alerts on at-risk projects</li>
+          <li>Review auto-generated RCAs for escalations</li>
+          <li>Track SLA compliance across all projects</li>
+          <li>Manage team workflows via LISA instructions</li>
+        </ul>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">🏷️</div>
+        <div class="persona-name">Brand Teams</div>
+        <div class="persona-role">Strategic Clients</div>
+        <ul class="persona-needs">
+          <li>Ask questions about cost, timelines, completion</li>
+          <li>Access brand knowledge via playbooks</li>
+          <li>Receive monthly engagement summary alerts</li>
+          <li>Review communication thread summaries</li>
+          <li>Act on predicted next steps from LISA</li>
+        </ul>
+      </div>
+      <div class="persona-card">
+        <div class="persona-icon">👁️</div>
+        <div class="persona-name">Leadership</div>
+        <div class="persona-role">Executive Oversight</div>
+        <ul class="persona-needs">
+          <li>Monthly engagement alerts with full performance data</li>
+          <li>Budget utilisation across countries and brands</li>
+          <li>CSAT averages and brand performance rankings</li>
+          <li>Cross-country project completion trends</li>
+          <li>Strategic risk signals surfaced proactively</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMS ── -->
+<section id="programs">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">Deployment Scale</div>
+      <h2 class="sec-title">15 Programs. <em>Two Tracks.</em></h2>
+    </div>
+    <div class="programs-inner reveal reveal-delay-1">
+      <div class="programs-statement">
+        LISA is deployed across <strong>8 enterprise client programs</strong> and <strong>7 internal transformation engagements</strong> — each project managed end to end with full delivery accountability across scope, stakeholders, timelines, and outcomes.
+      </div>
+      <div class="programs-two-col">
+        <div class="programs-track">
+          <div class="track-label commercial">Commercial AI</div>
+          <div class="track-title">8</div>
+          <div class="track-subtitle">Enterprise client deployments across global pharma brand operations. Each program is fully configured to the client's briefing forms, KPIs, and market requirements.</div>
+          <div class="track-tags">
+            <div class="track-tag">Briefing Intelligence</div>
+            <div class="track-tag">Query Resolution</div>
+            <div class="track-tag">Data Insights</div>
+            <div class="track-tag">Risk & Alerting</div>
+            <div class="track-tag">Escalation Management</div>
+            <div class="track-tag">Workflow Execution</div>
+          </div>
+        </div>
+        <div class="programs-track">
+          <div class="track-label transform">Transform AI</div>
+          <div class="track-title">7</div>
+          <div class="track-subtitle">Internal transformation engagements targeting 30% operational efficiency for project managers. Currently at ~20% efficiency improvement with the program actively running.</div>
+          <div class="track-tags">
+            <div class="track-tag">PM Productivity</div>
+            <div class="track-tag">Workflow Redesign</div>
+            <div class="track-tag">Knowledge Centralisation</div>
+            <div class="track-tag">Internal Analytics</div>
+            <div class="track-tag">Onboarding Overhaul</div>
+            <div class="track-tag">Risk Governance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Divyesh Sonawane<span> · </span>LISA</div>
+  <div class="footer-note">Associate Manager — Commercial AI & Transform AI · Indegene Ltd</div>
+</footer>
+
+<script>
+// CURSOR
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=(mx-5)+'px';cursor.style.top=(my-5)+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=(rx-18)+'px';ring.style.top=(ry-18)+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='56px';ring.style.height='56px';ring.style.borderColor='rgba(11,184,160,0.7)';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(11,184,160,0.4)';});
+});
+
+// AGENTS
+const agents=[
+  {name:"Briefing Intelligence",icon:"📋",
+   problem:"Creating a project brief requires filling lengthy forms with dozens of fields, drop-downs, and structured inputs. This creates friction, consumes significant time, and often results in incomplete briefs that delay delivery teams from starting work.",
+   how:"LISA's Briefing Intelligence agent works like a human conversation. Using voice or chat, a liaison simply talks to LISA — answering natural questions the way they would answer a colleague. LISA listens, extracts, and structures the brief automatically. It also accepts inputs from emails, call recordings, and transcripts in multiple languages. No form. No friction.",
+   outcomes:["<strong>100% brief accuracy</strong> — all required fields captured and structured every time","<strong>Hands-free briefing</strong> via voice agent — no form-filling required","Significant reduction in <strong>time-to-brief</strong> vs. manual form completion","Supports <strong>multi-language inputs</strong> via chat and voice","Delivery teams receive <strong>complete, actionable briefs</strong> they can act on immediately"],
+   metric:"100%",metricLabel:"Brief accuracy rate — every required field, every time"},
+  {name:"Query Resolution",icon:"💬",
+   problem:"Liaisons and brand teams spend significant time searching through PDF guides, playbooks, and knowledge materials to answer questions that should take seconds. The information exists — finding it efficiently does not.",
+   how:"The Query Resolution agent allows any user to ask LISA a question in their own language — about brand strategy, playbooks, guides, SOPs, or any available knowledge material. LISA answers conversationally, drawing only from approved knowledge sources. Built-in guardrails ensure LISA never answers outside its verified knowledge base, eliminating fabricated responses entirely.",
+   outcomes:["Instant answers from <strong>verified knowledge sources only</strong>","Conversational interface — <strong>no search, no scrolling, no PDFs</strong>","<strong>Built-in guardrails</strong> prevent responses outside approved knowledge","Supports queries in <strong>users' own language</strong>","Eliminates time spent on manual knowledge retrieval across all personas"],
+   metric:"0",metricLabel:"Hallucinations — LISA only answers from verified, approved sources"},
+  {name:"Data Insights",icon:"📊",
+   problem:"Each project generates 100+ tracked metrics. Finding answers about cost, timelines, completion rates, or CSAT scores requires navigating dashboards or chasing data teams — creating bottlenecks for everyone who needs answers.",
+   how:"Users ask questions in plain language — 'What is the cost of Project X?' or 'Which brands had the highest completion rate last quarter?' LISA converts the question to a database query, retrieves the answer instantly, and renders an interactive chart when numbers are involved. Role-based access control and guardrails ensure every user only sees data they are authorised to access.",
+   outcomes:["<strong>Natural language access</strong> to 100+ project metrics per engagement","<strong>Interactive charts</strong> generated automatically for quantitative responses","<strong>Role-based access control</strong> built into every query","Eliminates dependency on data teams for <strong>routine reporting questions</strong>","Leadership gets <strong>instant answers</strong> without dashboard navigation"],
+   metric:"100+",metricLabel:"Project metrics accessible via a single natural language question"},
+  {name:"Collaboration Intelligence",icon:"🤝",
+   problem:"Projects generate long, complex communication threads across teams, markets, and time zones. Reading and synthesising these threads to understand what happened, what was decided, and what needs to happen next consumes significant time — and context is frequently lost.",
+   how:"With one click, the Collaboration Intelligence agent summarises any communication thread in the user's preferred language. Beyond the summary, LISA provides sentiment analysis, extracts completed actions, predicts the next set of actions required, and generates auto-reply drafts — enabling faster, more consistent communication without additional effort.",
+   outcomes:["<strong>One-click thread summarisation</strong> in preferred language","<strong>Sentiment analysis</strong> surfaced automatically — positive, neutral, negative","<strong>Action extraction</strong> — what was done, what was promised, what is pending","<strong>Predicted next actions</strong> — LISA tells you what needs to happen before you ask","<strong>Auto-reply generation</strong> — draft responses ready to review and send"],
+   metric:"1-click",metricLabel:"Full thread summary, sentiment, actions, and next steps — instantly"},
+  {name:"Risk & Alerting",icon:"⚠️",
+   problem:"Problems in live projects — declining CSAT, negative sentiment, budget overruns, underperforming markets — are often discovered late, after they have become escalations. Reactive management costs time, money, and client relationships.",
+   how:"The Risk & Alerting agent operates on configurable triggers — daily, weekly, or monthly — and automatically compiles two types of intelligent alerts. Engagement Alerts go to leadership with a full monthly performance picture. Risk Alerts go to project managers and brand teams flagging specific projects showing early warning signals before they escalate.",
+   outcomes:["<strong>Proactive risk identification</strong> — problems surfaced before they escalate","<strong>Configurable alert frequency</strong> — daily, weekly, or monthly per engagement","<strong>Engagement Alerts</strong> give leadership full monthly visibility: budget, CSAT, brand and country rankings","<strong>Risk Alerts</strong> flag specific projects with low CSAT, negative sentiment, or SLA risk","Reduces reactive escalation management through <strong>structured early intervention</strong>"],
+   metric:"2 types",metricLabel:"Engagement Alerts for leadership · Risk Alerts for PMs and brand teams"},
+  {name:"Escalation Management",icon:"🔺",
+   problem:"When a project escalates, creating a Root Cause Analysis is time-consuming and inconsistent. Teams manually compile what went wrong, why it was flagged, and what corrective actions were taken — pulling from multiple sources under pressure.",
+   how:"The Escalation Management agent automatically generates RCAs by drawing on everything already captured in the project — the escalation reason, communication history, sentiment signals, SLA data, and corrective actions taken. LISA compiles a structured RCA and sends it to the relevant PM or liaison for review. Common triggers include negative sentiment in communications, SLA breaches, and repeated errors on the same deliverable.",
+   outcomes:["<strong>Automated RCA generation</strong> — no manual compilation required","Draws from <strong>full project context</strong> — communications, SLAs, sentiment, actions","RCA delivered to <strong>PM or liaison for review</strong> — human always in the loop","Consistent, <strong>structured RCA format</strong> across all escalations","Faster resolution through <strong>immediate context availability</strong> at the moment of escalation"],
+   metric:"Auto",metricLabel:"RCA generated from project context — ready for human review immediately"},
+  {name:"Onboarding Intelligence",icon:"🎓",
+   problem:"Onboarding new users through manual training is slow, inconsistent, and hard to scale. Training quality depends on the trainer. Knowledge retention is rarely measured. Tracking whether users are genuinely ready to work independently is nearly impossible.",
+   how:"The Onboarding Intelligence agent delivers AI-powered training through avatar-based video modules — structured, consistent, and available on demand. Each module is followed by a built-in assessment that users must pass with a minimum score of 80% before progressing. This creates a measurable, standardised onboarding experience that scales without additional trainer time.",
+   outcomes:["<strong>Avatar-led training modules</strong> — consistent quality at any scale","<strong>Built-in assessments</strong> after each module with 80% pass threshold","<strong>Measurable readiness</strong> — no guesswork on whether users are genuinely trained","Significant reduction in <strong>manual trainer time</strong> per onboarding cohort","<strong>On-demand access</strong> — users train at their own pace, no scheduling required"],
+   metric:"80%",metricLabel:"Minimum pass threshold on every module assessment — readiness guaranteed"},
+  {name:"Workflow Execution",icon:"⚡",
+   problem:"Users across all personas spend time on workflow tasks that are clearly defined but require manual navigation — finding the task, opening the project, updating status, moving it forward. This overhead compounds across every person, every day.",
+   how:"The Workflow Execution agent removes that overhead entirely. A user gives a single voice or chat instruction — 'LISA, please complete the approval task on Project X' — and LISA executes it end to end. No navigation, no manual steps, no context switching. Available for any persona working on any project across the platform.",
+   outcomes:["<strong>Single instruction</strong> — voice or chat — to complete any assigned workflow task","Works for <strong>all four personas</strong> across all projects on the platform","Eliminates <strong>navigation overhead</strong> for routine task completion","<strong>Instant execution</strong> — LISA acts on the instruction, not a reminder to act","Compounds across the team — <strong>every user saves time, every day</strong>"],
+   metric:"1",metricLabel:"Instruction needed — voice or chat — to execute any assigned workflow task"}
+];
+
+let activeAgent=-1;
+function toggleAgent(idx){
+  const cards=document.querySelectorAll('.agent-card');
+  const detail=document.getElementById('agentDetail');
+  if(activeAgent===idx){cards[idx].classList.remove('active');detail.classList.remove('open');activeAgent=-1;return;}
+  cards.forEach(c=>c.classList.remove('active'));
+  cards[idx].classList.add('active');
+  activeAgent=idx;
+  const a=agents[idx];
+  document.getElementById('detailContent').innerHTML=`
+    <div class="detail-header">
+      <div class="detail-title">${a.icon} ${a.name}</div>
+      <button class="detail-close" onclick="toggleAgent(${idx})">✕</button>
+    </div>
+    <div class="detail-problem">
+      <div class="detail-problem-label">⚡ The Problem It Solves</div>
+      <div class="detail-problem-text">${a.problem}</div>
+    </div>
+    <div>
+      <div class="detail-col-label">How It Works</div>
+      <div class="detail-col-body">${a.how}</div>
+    </div>
+    <div>
+      <div class="detail-col-label">Business Outcomes</div>
+      <ul class="detail-bullets">${a.outcomes.map(o=>`<li>${o}</li>`).join('')}</ul>
+    </div>
+    <div class="detail-outcome">
+      <div class="detail-col-label">Key Metric</div>
+      <div class="outcome-num">${a.metric}</div>
+      <div class="outcome-label">${a.metricLabel}</div>
+    </div>
+  `;
+  detail.classList.add('open');
+  setTimeout(()=>{detail.scrollIntoView({behavior:'smooth',block:'nearest'});},50);
+}
+
+// REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Disable cursor on touch devices
+if ('ontouchstart' in window) {
+  document.getElementById('cursor').style.display = 'none';
+  document.getElementById('cursorRing').style.display = 'none';
+}
+
+// Make career bullets single column on mobile
+function getCareerBulletCols() {
+  return window.innerWidth <= 680 ? '1fr' : '1fr 1fr';
+}
+
+// ── CAREER DATA ──
+const careers = [
+  {
+    period: "2017 – 2018",
+    title: "Customer Support Engineer",
+    company: "Hitachi Hi-Rel Power Electronics",
+    tagline: "On-ground commissioning of industrial automation systems across large-scale manufacturing facilities",
+    points: [
+      "Commissioned <strong>Variable Frequency Drive (VFD) systems</strong> across cement, steel, paper, and power generation plants — requiring hands-on understanding of manufacturing process requirements (throughput targets, torque profiles, load cycles, equipment interdependencies) to configure automation systems for optimal plant performance.",
+      "Designed and delivered <strong>structured training programs</strong> for plant operators and maintenance crews on VFD operation, fault diagnosis, and preventive maintenance — building on-ground capability and reducing unplanned downtime.",
+      "Optimised the <strong>MTTP control algorithm</strong> for solar inverter systems, directly contributing to a <strong>35% uplift in automation drive sales</strong> across Middle East markets.",
+      "Diagnosed and resolved complex system-level performance issues under real-world operational constraints across multiple large-scale industrial facilities."
+    ]
+  },
+  {
+    period: "2018 – 2019",
+    title: "Strategic Account Manager",
+    company: "eClinicalWorks Pvt Ltd",
+    tagline: "Led enterprise EHR platform adoption and revenue growth across complex, multi-stakeholder clinical environments",
+    points: [
+      "Drove <strong>31% revenue growth</strong> by aligning Electronic Health Records platform capabilities to diverse clinical workflows and identifying upsell opportunities across hospital networks and clinical decision-makers.",
+      "Maintained <strong>92% client retention</strong> through long-term, trust-based executive relationship management and proactive resolution of implementation friction.",
+      "Partnered with product and implementation teams to translate <strong>frontline user insights into capability enhancements</strong> and adoption playbooks — directly influencing platform roadmap decisions.",
+      "Managed multi-stakeholder account portfolios across hospital networks, coordinating across clinical, IT, and finance decision-makers to ensure smooth rollouts and renewals."
+    ]
+  },
+  {
+    period: "May – Dec 2021",
+    title: "ServiceNow Associate Consultant",
+    company: "Infosys Ltd",
+    tagline: "Stabilised and delivered a complex, delayed enterprise transformation program for a global client",
+    points: [
+      "Took ownership of a <strong>failing, ambiguously scoped enterprise ServiceNow implementation</strong> across geographically distributed teams — restructured the delivery model, reset stakeholder expectations, and delivered <strong>100% of committed outcomes on time</strong>.",
+      "Translated unstructured business requirements into <strong>structured program plans, prioritised backlogs, and sprint-level execution</strong> — bringing clarity and pace to a stalled initiative.",
+      "Conducted alignment sessions across business, IT, and operations functions — bridging communication gaps, managing competing priorities, and maintaining stakeholder confidence throughout delivery.",
+      "Established delivery governance practices and documentation standards <strong>subsequently adopted across future programs</strong> — creating systemic improvement beyond the initial engagement."
+    ]
+  },
+  {
+    period: "2021 – 2023",
+    title: "Senior Product Analyst",
+    company: "Indegene Ltd",
+    tagline: "Designed and delivered automation and platform solutions as an individual contributor across Indegene's B2B SaaS portfolio",
+    points: [
+      "Designed and implemented a <strong>large-scale process automation program across 120+ recurring operational workflows</strong> using UiPath RPA — delivered <strong>$87K+ in annual cost savings</strong>, 80% reduction in turnaround time, and 100% process accuracy.",
+      "Drove <strong>76% adoption growth and 6× revenue expansion</strong> through structured feature delivery, client engagement, and cross-functional execution governance.",
+      "Identified and operationalised <strong>$110K in incremental revenue</strong> through structured workflow analysis and capability positioning across key accounts.",
+      "Built strong cross-functional operating rhythms with engineering, QA, and client-facing teams — establishing predictable delivery cadences and reducing release cycle variability."
+    ]
+  },
+  {
+    period: "2023 – 2025",
+    title: "Product Lead – GenAI Products",
+    company: "Indegene Ltd",
+    tagline: "Built LISA from zero to production — a multi-agent AI platform embedded across global pharma brand operations",
+    points: [
+      "Defined vision and end-to-end delivery roadmap for <strong>LISA</strong> — a multi-agent AI operating layer — transforming reactive support into proactive, context-aware orchestration across campaign lifecycle workflows.",
+      "Architected a <strong>5-layer contextual intelligence system</strong> (User, Brand, Country, Performance, Engagement) enabling consistent, personalised decision support across 70+ use cases for 1,000+ stakeholders.",
+      "Drove <strong>2.7× revenue growth</strong> and 37% reduction in manual operational effort by embedding AI into mission-critical pharma workflows — generating <strong>$2.5M+ in measurable business impact</strong>.",
+      "Designed a <strong>three-pipeline self-improvement architecture</strong> (real-time preference memory, prompt tuning, persona divergence detection) to drive continuous AI reliability improvement.",
+      "Led change management and adoption programs for <strong>1,000+ stakeholders</strong> — structured onboarding, role-specific training, and usage governance achieving sustained behavioural change."
+    ]
+  },
+  {
+    period: "2026 – Present",
+    title: "Associate Manager – Commercial AI & Transform AI",
+    company: "Indegene Ltd",
+    tagline: "Scaling enterprise AI transformation across global pharma clients — product leader and program owner simultaneously",
+    points: [
+      "Overseeing end-to-end delivery of <strong>15 concurrent transformation programs</strong> (8 enterprise client deployments under Commercial AI, 7 internal engagements under Transform AI) — owning scope, milestone tracking, stakeholder alignment, risk management, and outcome measurement for each.",
+      "Leading a <strong>workforce productivity program targeting 30% operational efficiency gain</strong> for project managers — restructured workflows, rolled out new operating tools, and drove behavioural change; currently at <strong>~20% efficiency improvement</strong>.",
+      "Delivered structured new-ways-of-working training to <strong>5,000+ people</strong> (clients and internal staff) across all programs — designed curriculum, coordinated delivery, and tracked adoption metrics.",
+      "Defined and instituted <strong>cross-team operating rhythms, governance cadences, and escalation frameworks</strong> across 8 parallel workstreams — ensuring delivery predictability and leadership visibility at program scale.",
+      "Mentoring and developing a team of product and program managers; establishing structured standards for planning, evaluation, and delivery governance across squads.",
+      "Recognised with <strong>4 consecutive annual awards</strong> at Indegene — Excellence Award (×2), Innovator of the Year, Capability Builder Award."
+    ]
+  }
+];
+
+let activeCareer = -1;
+function toggleCareer(idx) {
+  const nodes = document.querySelectorAll('.timeline-node');
+  const detail = document.getElementById('careerDetail');
+  const content = document.getElementById('careerDetailContent');
+
+  if (activeCareer === idx) {
+    nodes[idx].classList.remove('active');
+    detail.style.display = 'none';
+    activeCareer = -1;
+    return;
+  }
+
+  nodes.forEach(n => n.classList.remove('active'));
+  nodes[idx].classList.add('active');
+  activeCareer = idx;
+
+  const c = careers[idx];
+  content.innerHTML = `
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;">
+      <div>
+        <div style="font-size:11px;color:var(--teal);font-weight:600;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;">${c.period} · ${c.company}</div>
+        <div style="font-family:var(--syne);font-weight:800;font-size:24px;color:var(--white);letter-spacing:-0.02em;margin-bottom:8px;">${c.title}</div>
+        <div style="font-size:14px;color:var(--muted);font-style:italic;font-weight:300;">${c.tagline}</div>
+      </div>
+      <button onclick="toggleCareer(${idx})" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:24px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--teal-border)';this.style.color='var(--teal)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">✕</button>
+    </div>
+    <div style="height:1px;background:var(--border);margin-bottom:24px;"></div>
+    <ul style="list-style:none;display:grid;grid-template-columns:${getCareerBulletCols()};gap:14px;">
+      ${c.points.map(p => `
+        <li style="font-size:14px;color:var(--white-2);line-height:1.7;padding-left:20px;position:relative;font-weight:300;">
+          <span style="position:absolute;left:0;color:var(--teal);font-size:10px;top:5px;">▸</span>
+          ${p}
+        </li>`).join('')}
+    </ul>
+  `;
+
+  detail.style.display = 'block';
+  setTimeout(() => { detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
+}
+
+// NAV
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.background=
+    window.scrollY>40?'rgba(10,22,40,0.97)':'rgba(10,22,40,0.85)';
+});
+</script>
+</body>
+</html>
