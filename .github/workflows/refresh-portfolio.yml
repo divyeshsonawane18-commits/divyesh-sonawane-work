@@ -1,0 +1,110 @@
+name: Refresh public portfolio data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-portfolio.yml']
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-feed
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Summarise public GitHub projects and update only portfolio/activity.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'REFRESH'
+          const owner='divyeshsonawane18-commits',base='https://github.com/'+owner;
+          const snapshot='2026-12-21',cacheKey='ds-portfolio-feed-v4';
+          const originData=[
+           ['AgentEvalLab','f15836cbd6b954de0264daf92480aeafe8ad0012','38','Find out which fields an agent got wrong, whether confidence is reliable and what changed between versions.',['Python','Agent evaluation'],['Field-level scoring','Confidence calibration','Human review queue']],
+           ['BriefAgent','2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444','37','Turn an email thread into a validated brief and ask only for details the sender still needs to confirm.',['Python','Information extraction'],['Asset type detection','Field validation','One-question follow-ups']],
+           ['Jatra','8941859cc991e664de9d8ffc76e0cc5e87bafbd5','37','Plan a trip around a traveller’s interests and budget. Inspect how four specialist agents work together.',['Python','Multi-agent planning'],['Interest-based ranking','Daily itinerary planning','Budget replanning']]
+          ];
+          const seed=originData.map(([name,sha,sec,desc,tags,features])=>{
+           const time='2026-12-12T09:22:'+sec+'Z',url=base+'/'+name;
+           return {name,desc,tags,url,time,features:features.map(title=>({title,time,url:url+'#readme'})),commits:[{time,title:'Initial release',url:url+'/commit/'+sha}]}
+          });
+          const clean=s=>(s||'').split(/\r?\n/)[0].trim().slice(0,180);
+          const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+          function eligible(repo){
+           const omit=['divyesh-sonawane-work',owner];
+           const topics=repo.topics||[];
+           return repo.owner?.login===owner&&!repo.private&&!repo.fork&&!repo.archived&&!repo.disabled&&repo.size>0&&!omit.includes(repo.name)&&!topics.includes('portfolio-hide')&&(seed.some(p=>p.name===repo.name)||repo.created_at>=snapshot||topics.includes('portfolio'))
+          }
+          function collect(repo,commits=[],releases=[]){
+           const known=seed.find(s=>s.name===repo.name);
+           const url=base+'/'+encodeURIComponent(repo.name);
+           const time=known?.time||repo.created_at;
+           const project={name:repo.name,url,time,desc:known?.desc||clean(repo.description)||'Open the repository for the project README and implementation.',tags:known?.tags||[repo.language,...(repo.topics||[]).filter(k=>k!=='portfolio')].filter(Boolean).slice(0,3),features:[...(known?.features||[])],commits:[]};
+           const items=[];
+           for(const c of commits){
+            if(!c.commit?.committer?.date||!c.sha)continue;
+            const row={time:c.commit.committer.date,url:url+'/commit/'+encodeURIComponent(c.sha),title:clean(c.commit.message)};
+            items.push(row);project.commits.push(row)
+           }
+           for(const r of releases){
+            if(r.draft||r.prerelease||!r.published_at)continue;
+            items.push({title:clean(r.name||r.tag_name),url:url+'/releases/tag/'+encodeURIComponent(r.tag_name),time:r.published_at,desc:clean(r.body)})
+           }
+           if(!project.commits.length&&known)project.commits=known.commits;
+           const extras=new Map();
+           for(const row of items.sort((a,b)=>a.time.localeCompare(b.time))){
+            const m=/^(feat(?:ure)?|app)(?:\(([^)]+)\))?!?\s*:\s*(.+)$/i.exec(row.title);
+            if(!m)continue;
+            const title=m[3].trim(),id=key(title);
+            if(!id)continue;
+            if(m[1].toLowerCase()==='app'){
+             if(id===key(project.name)){if(row.desc)project.desc=row.desc;continue}
+             if(!extras.has(id)||row.desc)extras.set(id,{name:title,url:row.url,time:row.time,desc:row.desc||'Application in '+repo.name+'. Open the source to explore it.',tags:[repo.name],features:[],commits:[]})
+            }else{
+             const label=m[2]?m[2]+' · '+title:title;
+             if(!project.features.some(a=>key(a.title)===key(label)))project.features.push({...row,title:label})
+            }
+           }
+           return [project,...extras.values()]
+          }
+          function unique(data){
+           const found=new Map();for(const p of data.flat()){const k=key(p.name);if(!found.has(k)||p.commits.length)found.set(k,p)}return [...found.values()]
+          }
+
+          const api='https://api.github.com';
+          const headers={Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','User-Agent':'portfolio-refresh'};
+          async function read(path){
+            const res=await fetch(api+path,{headers,redirect:'error',signal:AbortSignal.timeout(20000)});
+            if(!res.ok)throw new Error('GitHub request failed: '+res.status+' '+path);
+            return res.json()
+          }
+          const repos=(await read('/users/'+owner+'/repos?type=owner&sort=pushed&per_page=100')).filter(eligible);
+          const groups=[];
+          for(const r of repos){
+           const prefix='/repos/'+owner+'/'+encodeURIComponent(r.name);
+           if(groups.length>=15){groups.push(collect(r));continue}
+           const [commits,releases]=await Promise.all([read(prefix+'/commits?per_page=100'),read(prefix+'/releases?per_page=100')]);
+           groups.push(collect(r,commits,releases))
+          }
+          const data=unique(groups);
+          if(!data.length)throw new Error('No matching projects. Preserved previous feed.');
+          const path='/repos/'+owner+'/divyesh-sonawane-work/contents/portfolio/activity.json';
+          const old=await fetch(api+path,{headers,redirect:'error'});
+          if(!old.ok&&old.status!==404)throw new Error('Unable to check previous version: '+old.status);
+          const prior=old.ok?await old.json():null;
+          const previous=prior?JSON.parse(Buffer.from(prior.content,'base64').toString('utf8')):null;
+          if(JSON.stringify(previous?.data)===JSON.stringify(data)){
+           console.log('Portfolio is up to date.');
+          }else{
+           const content=Buffer.from(JSON.stringify({at:Date.now(),data},null,2)+'\n').toString('base64');
+           const payload={message:'Refresh public portfolio activity',content,branch:'main'};
+           if(prior)payload.sha=prior.sha;
+           const result=await fetch(api+path,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},redirect:'error',body:JSON.stringify(payload)});
+           if(!result.ok)throw new Error('Could not save public feed: '+result.status);
+           console.log('Updated '+data.length+' projects.')
+          }
+          REFRESH
