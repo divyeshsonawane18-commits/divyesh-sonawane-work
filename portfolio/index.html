@@ -470,17 +470,40 @@ function renderLog(){
 }
 [...$('tabs').children].forEach(el=>el.onclick=()=>{filter=el.textContent;limit=5;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b===el));renderLog()});
 $('more').onclick=()=>{limit+=10;renderLog()};
-$('counthelp').onclick=()=>openPanel('GitHub activity','What the numbers mean','<h4>Projects</h4><p>My three original agent projects, new public projects since 21 December 2026 and selected older work. Forks and archived repositories are excluded. A named app in a shared repository can have its own entry.</p><h4>Features</h4><p>I documented nine capabilities in the three original projects. The feed also recognises named feature commits and releases, counting the same feature title once per project.</p><h4>Commits</h4><p>These are the default-branch commits in the current data window. The dashboard checks GitHub when it opens and uses saved data when offline. Dates are shown in India time.</p><p>The feed checks up to 100 repositories, with detailed history for the 15 most recently updated eligible repositories and up to 100 commits and 100 releases per repository.</p>');
+$('counthelp').onclick=()=>openPanel('GitHub activity','What the numbers mean','<h4>Projects</h4><p>My three original agent projects, new public projects since 21 December 2026 and selected older work. Forks and archived repositories are excluded. A named app in a shared repository can have its own entry.</p><h4>Features</h4><p>I documented nine capabilities in the three original projects. The feed also recognises named feature commits and releases, counting the same feature title once per project.</p><h4>Commits</h4><p>These are the default-branch commits in the current data window. GitHub checks for changes every six hours. This page also looks for recent changes directly and falls back to the last saved data if the API is unavailable. Dates are shown in India time.</p><p>The feed checks up to 100 repositories, with detailed history for the 15 most recently updated eligible repositories and up to 100 commits and 100 releases per repository.</p>');
 const api='https://api.github.com';
 async function readAPI(path){
  const res=await fetch(api+path,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(8500)});
  if(!res.ok)throw Error(String(res.status));const a=await res.json();if(!Array.isArray(a))throw Error('Data unavailable');return a
 }
 function state(copy,live=false){$('source').textContent=copy;$('health').dataset.live=String(live)}
+function sortedProjects(data){
+ const last=p=>Math.max(...[p,...p.features,...p.commits].map(v=>Date.parse(v.time)));
+ const order=p=>{let i=seed.findIndex(q=>q.name===p.name);return i<0?seed.length:i};
+ return data.slice().sort((a,b)=>last(b)-last(a)||order(a)-order(b));
+}
 let saved=null;
-try{saved=JSON.parse(localStorage.getItem(cacheKey));if(saved?.data?.length&&saved.data.every(p=>[p,...p.features,...p.commits].every(x=>x.url.startsWith(base+'/')))){projects=saved.data;state('Saved · '+fmtDay(saved.at))}else saved=null}catch{saved=null}
+function valid(f){return f?.data?.length&&Number.isFinite(f.at)&&f.data.every(p=>Array.isArray(p.tags)&&[p,...p.features,...p.commits].every(x=>x.url.startsWith(base+'/')))}
+async function publishedFeed(){
+ try{
+  const res=await fetch('./activity.json',{cache:'no-cache',signal:AbortSignal.timeout(5000)});
+  if(!res.ok)return null;
+  const json=await res.json();return valid(json)?json:null
+ }catch{return null}
+}
+function fallback(feed){
+ if(feed&&(!saved||saved.at<=feed.at)){
+   projects=sortedProjects(feed.data);display();
+   state('GitHub sync · '+fmtDay(feed.at),true);
+   try{saved=feed;localStorage.setItem(cacheKey,JSON.stringify(feed))}catch{}
+ }else if(saved){projects=sortedProjects(saved.data);display();state('Saved · '+fmtDay(saved.at))}
+ else state('GitHub snapshot · 21 Dec 2026')
+}
+
+try{saved=JSON.parse(localStorage.getItem(cacheKey));if(valid(saved)){projects=saved.data;state('Saved · '+fmtDay(saved.at))}else saved=null}catch{saved=null}
 display();
 async function sync(){
+ const published=publishedFeed();
  $('refresh').disabled=true;state('Checking GitHub…');
  try{
   const repos=(await readAPI('/users/'+owner+'/repos?type=owner&sort=pushed&per_page=100')).filter(eligible);
@@ -500,16 +523,16 @@ async function sync(){
    groups.push(...batch)
   }
   const all=unique(groups);
-  const last=p=>Math.max(...[p,...p.features,...p.commits].map(v=>Date.parse(v.time)));
-  projects=all.sort((a,b)=>last(b)-last(a));display();
+  if(incomplete&&await published){fallback(await published);return}
+  projects=sortedProjects(all);display();
   state(incomplete?'Partial GitHub data · '+fmtDay(new Date()):'GitHub · Updated '+fmtDay(new Date()),!incomplete);
   if(!incomplete)try{saved={at:Date.now(),data:projects,byRepo:Object.fromEntries(repos.map((r,i)=>[r.name,groups[i]]))};localStorage.setItem(cacheKey,JSON.stringify(saved))}catch{}
- }catch{state(saved?'Saved · '+fmtDay(saved.at):'GitHub snapshot · 21 Dec 2026')}
+ }catch{fallback(await published)}
  finally{$('refresh').disabled=false}
 }
 $('refresh').onclick=sync;
-if(!saved||Date.now()-saved.at>900000)sync();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('refresh').disabled&&(!saved||Date.now()-saved.at>3600000))sync()});
+if(!saved||Date.now()-saved.at>900000)sync();else publishedFeed().then(fallback);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('refresh').disabled&&(!saved||Date.now()-saved.at>900000))sync()});
 const rows=[99,98,97,96,95,94,93,91,90,89,86,83,80,79,76,73,70,64,59,51].map((score,i)=>({score,ok:![5,10,13,16,17,19].includes(i),name:'Brief '+(1+Math.floor(i/5))+' · '+['Market','Audience','Channel','Deadline','Language'][i%5]}));
 function simulate(t){return rows.map(r=>r.score<t?'review':r.ok?'correct':'wrong')}
 function updateLab(){
