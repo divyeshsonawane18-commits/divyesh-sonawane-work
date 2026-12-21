@@ -1,0 +1,107 @@
+{
+  "at": 1797859092948,
+  "data": [
+    {
+      "name": "AgentEvalLab",
+      "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab",
+      "time": "2026-12-12T09:22:38Z",
+      "desc": "Find out which fields an agent got wrong, whether confidence is reliable and what changed between versions.",
+      "tags": [
+        "Python",
+        "Agent evaluation"
+      ],
+      "features": [
+        {
+          "title": "Field-level scoring",
+          "time": "2026-12-12T09:22:38Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
+        },
+        {
+          "title": "Confidence calibration",
+          "time": "2026-12-12T09:22:38Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
+        },
+        {
+          "title": "Human review queue",
+          "time": "2026-12-12T09:22:38Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
+        }
+      ],
+      "commits": [
+        {
+          "time": "2026-12-12T09:22:38Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab/commit/f15836cbd6b954de0264daf92480aeafe8ad0012",
+          "title": "Initial release v0.1"
+        }
+      ]
+    },
+    {
+      "name": "Jatra",
+      "url": "https://github.com/divyeshsonawane18-commits/Jatra",
+      "time": "2026-12-12T09:22:37Z",
+      "desc": "Plan a trip around a traveller’s interests and budget. Inspect how four specialist agents work together.",
+      "tags": [
+        "Python",
+        "Multi-agent planning"
+      ],
+      "features": [
+        {
+          "title": "Interest-based ranking",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/Jatra#readme"
+        },
+        {
+          "title": "Daily itinerary planning",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/Jatra#readme"
+        },
+        {
+          "title": "Budget replanning",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/Jatra#readme"
+        }
+      ],
+      "commits": [
+        {
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/Jatra/commit/8941859cc991e664de9d8ffc76e0cc5e87bafbd5",
+          "title": "Initial release v0.1"
+        }
+      ]
+    },
+    {
+      "name": "BriefAgent",
+      "url": "https://github.com/divyeshsonawane18-commits/BriefAgent",
+      "time": "2026-12-12T09:22:37Z",
+      "desc": "Turn an email thread into a validated brief and ask only for details the sender still needs to confirm.",
+      "tags": [
+        "Python",
+        "Information extraction"
+      ],
+      "features": [
+        {
+          "title": "Asset type detection",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
+        },
+        {
+          "title": "Field validation",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
+        },
+        {
+          "title": "One-question follow-ups",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
+        }
+      ],
+      "commits": [
+        {
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent/commit/2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444",
+          "title": "Initial release v0.1"
+        }
+      ]
+    }
+  ]
+}
