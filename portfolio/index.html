@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divyesh Sonawane — AI Product Manager &amp; Builder</title>
+<meta name="description" content="A guided tour of Divyesh Sonawane’s enterprise AI work at Indegene, open-source agent projects, evaluation experiments and career in product.">
+<meta name="theme-color" content="#faf9f6">
+<meta property="og:title" content="Divyesh Sonawane • AI Product Manager &amp; Builder">
+<meta property="og:description" content="From factory floors to enterprise AI. Explore my projects, test an agent decision, and see what I’m building on GitHub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23fc5426'/%3E%3Cpath fill='white' d='M10 9h9a11 11 0 0 1 0 22h-9zm6 6v10h3a5 5 0 0 0 0-10z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf9f6;--ink:#1c1d1b;--soft:#575955;--line:#d8d9d3;--accent:#f75322;--burn:#b5360c;--fog:#f0efea;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'DM Sans','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:450 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}
+::selection{background:#ffceba;color:#141510}
+a,button,input,select{font:inherit;color:inherit}
+a,button{cursor:pointer;text-decoration:none;touch-action:manipulation}
+button{background:transparent;padding:0;border:0}
+button,a{transition:background .2s,color .2s,border-color .2s,transform .2s}
+:is(a,button,summary,input,select,canvas):focus-visible{outline:3px solid #ea5723;outline-offset:5px}
+[hidden]{display:none!important}
+a:hover,.link:hover,nav button:hover{color:var(--burn)}
+h1,h2,h3,h4,p,ul,figure{margin:0}
+h1,h2,h3,h4{line-height:1.06;letter-spacing:-.055em;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(38px,4.4vw,68px)}
+h3{font-size:clamp(28px,2.6vw,40px)}
+p{color:var(--soft);text-wrap:pretty}
+svg{width:1.2em;height:1.2em;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(88%,1280px);margin-inline:auto}
+.flex,.links,.pill,.link,.eyebrow,.between,.chip,.round,.monogram,nav,.caps,.arrows{display:flex;align-items:center}
+.between{justify-content:space-between;gap:16px}
+.links{gap:24px;flex-wrap:wrap}
+.link{gap:6px;font-weight:600;font-size:15px;width:fit-content;white-space:nowrap}
+.link svg{width:16px;height:16px}
+.link.under{border-bottom:1px solid;padding-bottom:2px}
+.round{width:39px;height:39px;justify-content:center;border:1px solid #cccdc8;border-radius:50%;flex:none}
+.round:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill{width:fit-content;display:inline-flex;justify-content:center;gap:20px;border-radius:40px;padding:15px 25px;font-size:15px;line-height:1.25;font-weight:600;background:var(--ink);color:white;white-space:nowrap}
+.pill:hover{background:#3c3d39;color:white;transform:translateY(-2px)}
+.pill.hot{background:var(--accent);color:#171711}
+.pill.hot:hover{background:#ff7040}
+.eyebrow,.caps,.micro{font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.eyebrow{gap:12px;color:#464842}.eyebrow:before{content:"";height:2px;background:var(--accent);width:30px}
+.caps{gap:10px;color:var(--soft)}.micro{font-size:10.5px;letter-spacing:.065em}
+.accent{color:var(--accent)}
+.skip{position:fixed;top:-100px;left:10px;z-index:40;background:white;padding:10px}.skip:focus{top:10px}
+header{position:sticky;top:0;background:rgba(250,249,246,.95);backdrop-filter:blur(16px);z-index:8;border-bottom:1px solid var(--line)}
+.top{height:78px}.monogram{font-weight:800;font-size:33px;line-height:1;letter-spacing:-.105em}
+.monogram span{display:block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin:16px 0 0 4px}
+nav{gap:clamp(22px,3.2vw,47px);font-size:14px;font-weight:550}
+nav a{position:relative}
+nav a.active:before{content:'';position:absolute;top:calc(50% - 3px);left:-12px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.top .pill{font-size:14px;padding:11px 20px;gap:13px;border:1px solid #aeafaa;color:var(--ink);background:none}
+.top .pill:hover{background:var(--ink);color:white}
+#hamb{display:none}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:1%;align-items:center;padding:clamp(42px,5.6vw,92px) 0 clamp(45px,5.6vw,86px)}
+.intro{position:relative;z-index:1;pointer-events:none}.intro>*{pointer-events:auto}
+.intro h1{font-size:clamp(74px,8.55vw,131px);font-weight:600;letter-spacing:-.069em;line-height:.91;margin:26px 0 29px -0.055em}
+.intro p{font-size:clamp(17px,1.41vw,21px);line-height:1.52;letter-spacing:-.022em;max-width:490px;color:#4e514a;width:94%}
+.intro p strong{font-weight:650;color:var(--ink)}
+.intro .links{margin-top:32px;gap:clamp(17px,2.1vw,32px)}.intro .pill{margin-right:5px}
+.hero .eyebrow{font-size:12px}
+.art{position:relative;align-self:stretch;isolation:isolate;display:grid;min-height:420px;grid-template-rows:1fr auto}
+.frame{position:relative;margin:0 3px 14px;isolation:isolate}
+.frame:before{content:"";position:absolute;inset:-5%;background:radial-gradient(#b5b4aa .85px,transparent 1px) 50% 50%/19px 19px;opacity:.63;mask-image:radial-gradient(ellipse,#000 22%,rgba(0,0,0,.58) 59%,transparent 79%)}
+.cross{position:absolute;width:13px;height:13px;color:#a6a8a0;pointer-events:none;z-index:2}
+.cross:before,.cross:after{content:'';position:absolute;background:currentColor;top:6px;width:100%;height:1px}
+.cross:after{transform:rotate(90deg)}.tr,.br{right:0}.bl,.br{bottom:0}
+canvas{position:absolute;inset:-5%;width:110%;height:110%;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+figcaption{padding:0 2px}
+figcaption .caps{font-size:10.5px;letter-spacing:.065em}
+figcaption .num{color:var(--burn)}
+.arrows{gap:8px}.arrows .round{width:32px;height:32px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:32px 0 34px;border-block:1px solid #c8c9c3}
+.kpis div{padding-left:clamp(20px,4.4vw,70px);border-left:1px solid var(--line)}
+.kpis div:first-child{padding:0;border:none}
+.kpis strong{display:block;font-size:clamp(36px,3.65vw,58px);letter-spacing:-.065em;line-height:1.15;font-weight:550;font-variant-numeric:lining-nums}
+.kpis p{font-size:14px;margin-top:5px}
+.block{padding:clamp(70px,8.1vw,128px) 0}
+.sectop{margin-bottom:38px;align-items:flex-end}
+.sectop h2{margin-top:14px}
+.sectop>p{max-width:385px;font-size:16px}
+.switch{display:flex;gap:25px;border-bottom:1px solid var(--line);margin-bottom:32px;overflow:auto}
+.switch button{position:relative;font-weight:550;font-size:16px;padding:0 3px 13px;color:#666863;white-space:nowrap}
+.switch [aria-pressed=true]{color:var(--ink)}
+.switch [aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.workpane{display:grid;grid-template-columns:.93fr 1.07fr;align-items:center;gap:7%}
+#workCopy p{margin:16px 0}
+#workCopy h3{line-height:1.1}
+#workCopy .caps{color:var(--burn);margin-bottom:15px}
+.graph{padding:clamp(23px,3vw,45px);background-color:#20231f;background-image:radial-gradient(#383b36 .8px,transparent 1px);background-size:17px 17px;border-radius:21px;color:#faf9f6}
+.graph .caps{color:#b8bcb2;font-size:10.5px}
+#inbox{padding:16px 19px;background:#363933;border-radius:13px 13px 13px 2px;margin:24px 11% 0 0;font-size:16px;line-height:1.48}
+.route{border-left:1px dashed #8a8b82;padding:14px 20px;color:#ff906d;font:500 12px var(--mono);margin-left:20px}
+.result{background:var(--paper);color:var(--ink);border-radius:13px;padding:8px 19px}
+.result div{padding:10px 0;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #dbdcd3;font-size:14px}
+.result div:last-child{border:0}.result b{font-weight:600;text-align:right}
+.needs{color:#a73b13}
+.tint{background:#efeee9;border-block:1px solid #deded7}
+#projects h2{margin-block:14px 0}
+.status{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;color:#595c57}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b36a22}
+#health[data-live=true] .dot{background:#35734e}
+#refresh{width:31px;height:31px;margin-left:3px}
+#refresh:disabled{opacity:.5}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:8px 0 30px}
+.stat{display:flex;align-items:baseline;gap:9px;text-align:left;font-size:14px;color:#50514d}
+.stat b{line-height:1;font-size:32px;letter-spacing:-.055em;font-weight:600;color:var(--ink)}
+#counthelp{font-size:13px;text-decoration:underline;text-underline-offset:4px;color:#53544f}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.project{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:17px;text-align:left;padding:clamp(20px,2.3vw,32px);background:var(--paper);border-radius:17px;border:1px solid var(--line);overflow-wrap:anywhere}
+.project:hover{transform:translateY(-4px);border-color:#aaa89f}
+.project .between{width:100%}
+.project h3{font-size:clamp(24px,2vw,32px)}
+.project p{font-size:15.5px;line-height:1.55;flex:1}
+.project .caps{font-size:10px}
+.project .round{width:33px;height:33px}
+.project:hover .round{background:var(--ink);color:white}
+.artmark{width:54px;height:54px;stroke-width:2.5;stroke:var(--accent)}
+.project:nth-child(2) .artmark{stroke:#245c53}
+.project:nth-child(3) .artmark{stroke:#435ac1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;line-height:1.4;border-radius:5px;background:#eeede8;padding:4px 8px;color:#494a46;font-weight:500}
+.log{margin-top:48px}
+.log h3{font-size:28px}
+#tabs{display:flex;gap:2px;border:1px solid #d2d3cc;padding:3px;border-radius:40px}
+#tabs button{padding:6px 14px;font-size:13px;white-space:nowrap;border-radius:32px;font-weight:550}
+#tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #0001}
+#entries{margin:18px 0 20px;border-top:1px solid #d2d3cd}
+.entry{display:grid;grid-template-columns:122px 105px minmax(0,1fr) auto 18px;gap:18px;align-items:center;border-bottom:1px solid #d2d3cd;padding:17px 0;text-align:left;width:100%;overflow-wrap:anywhere}
+.entry time,.entry .micro{color:#5c5f5a}
+.entry time{font:12px var(--mono)}
+.entry .micro{color:var(--burn)}
+.entry em{font-style:normal;color:var(--soft);font-size:13px}
+.entry:hover,.entry:hover em{color:var(--burn)}
+#more{margin:auto}
+.labs{background:#20211e;color:#faf9f6;padding:clamp(55px,7.2vw,105px) 0}
+.labs .wrap{display:grid;grid-template-columns:.82fr 1fr;align-items:center;gap:8%}
+.labs .eyebrow,.labs p {color:#c3c4be}
+.labs h2{margin:16px 0 23px;font-size:clamp(37px,4.1vw,62px)}
+.labs p{font-size:17px}
+.labs .link{color:#fff;margin-top:26px}
+.sim{padding:clamp(22px,3vw,45px);border-radius:19px;background:#2d2f2b;border:1px solid #42443f}
+.sim output{font-size:26px;color:#ff906d;font-weight:600}
+.sim input[type=range]{display:block;width:100%;margin:13px 0 30px;accent-color:#ff7545;cursor:pointer}
+.sim input[type=number]{background:#20221f;border:1px solid #595a53;color:white;padding:7px;border-radius:7px;text-align:center;width:75px}
+#bar{display:flex;gap:4px;height:42px;margin-bottom:14px}
+#bar i{flex:1;background:#afe2b6;border-radius:3px}
+#bar i.wrong{background:#ff7241}#bar i.review{background:#979d97}
+.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.triplet b{display:block;font-size:28px;font-weight:550}
+.triplet span{font-size:13px;color:#d0d1cb}
+#queue{color:#afe2b6;font-size:14px;margin-top:12px}
+#queue.alert{color:#ff9b79}
+#inspect{font-size:13px;text-decoration:underline;text-underline-offset:4px;margin-top:20px}
+.journey{display:grid;grid-template-columns:.84fr 1.16fr;gap:8%;align-items:start}
+.journey h2{margin-block:16px 22px}
+.journey aside{position:sticky;top:132px}
+.journey aside p{max-width:400px}
+#timeline{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{display:block;cursor:pointer;padding:20px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.035em}
+summary .micro{color:#555953;display:block;margin-bottom:5px}
+summary .job{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+details[open] .round{transform:rotate(45deg);background:#ecece6}
+details p{padding:0 32px 22px 0;max-width:650px}
+.education{margin-top:54px;border-block:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.education strong{display:block;font-size:17px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 5px}
+.education p{font-size:14px}
+footer{background:#f7e2d8;padding:80px 0 32px}
+footer h2{margin-block:14px 20px;font-size:clamp(46px,6vw,88px)}
+footer p{max-width:580px;font-size:18px}
+footer .links{margin:28px 0 74px}
+.footerline{border-top:1px solid #1c1d1b30;padding-top:25px;font-size:14px}
+dialog{width:min(92vw,645px);padding:clamp(22px,3vw,40px);background:var(--paper);border:0;border-radius:19px;max-height:86dvh;color:inherit}
+dialog::backdrop{background:#141713a8;backdrop-filter:blur(4px)}
+dialog h3{margin:22px 0 17px;overflow-wrap:anywhere}
+dialog h4{font-size:19px;margin:23px 0 8px;letter-spacing:-.02em}
+dialog p{margin:10px 0 15px}
+dialog .links{margin-top:24px;gap:15px}dialog a{overflow-wrap:anywhere}
+table{border-collapse:collapse;font-size:14px;width:100%}
+td,th{border-bottom:1px solid var(--line);text-align:left;padding:7px 4px}
+td:last-child,th:last-child{text-align:right}
+#tour{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:22px;background:#171915;color:#fff;border-radius:44px;padding:8px 12px;box-shadow:0 6px 24px #0003;display:flex;gap:14px;align-items:center;border:1px solid #ffffff25;max-width:96vw;white-space:nowrap}
+#tour .round{width:33px;height:33px;border-color:#66685f}
+#tour .round:disabled{opacity:.42;cursor:auto}#tour .pill{font-size:13px;padding:10px 16px;gap:9px}
+#tourstep{font-size:13px;font-weight:550;min-width:115px}
+#tourstep span{color:#ff8b62;margin-right:8px;font-family:var(--mono)}
+#exit{padding:0 6px 0 0}
+@media(min-width:1550px){.hero{gap:2%}}
+@media(max-width:1040px){
+.wrap{width:90%}.hero{grid-template-columns:1.08fr .92fr}.hero .art{min-height:365px}.intro h1{font-size:8.9vw}
+.intro .links{gap:17px}.intro .link{font-size:14px}.intro .pill{padding:14px 19px;gap:14px}
+.workpane,.labs .wrap,.journey{gap:5%}.entry{grid-template-columns:116px 82px 1fr 18px}.entry em{display:none}
+.kpis div{padding-left:3vw}.project{gap:13px;padding:19px}.project p{font-size:14px}.sectop>p{max-width:310px}
+}
+@media(max-width:800px){
+.wrap{width:89%}.top{height:68px}.monogram{font-size:30px}.top .pill{font-size:13px;padding:9px 16px;gap:9px}.top>div{gap:18px}
+#hamb{display:inline-flex}nav{display:none;position:absolute;left:0;right:0;top:100%;padding:15px 6% 22px;background:var(--paper);border-block:1px solid var(--line);gap:0}
+nav.open{display:grid}nav a{padding:12px 2px;font-size:18px}
+.hero{display:flex;flex-direction:column;align-items:stretch;padding:50px 0 30px;gap:28px}
+.intro h1{font-size:clamp(62px,16vw,106px);margin:20px 0 21px}
+.intro p{width:100%;max-width:525px}
+.hero .art{min-height:0;height:clamp(300px,82vw,470px)}
+.intro .links{margin-top:25px;gap:20px}.intro .pill{margin:0}
+.kpis{grid-template-columns:1fr 1fr;gap:22px 0;padding:25px 0}
+.kpis div:nth-child(3){border:none;padding:0}.kpis div{padding-left:6vw}.kpis p{font-size:13px}
+.sectop,.log>.between{align-items:flex-start;flex-direction:column;gap:18px}.sectop>p{max-width:500px}
+.workpane,.labs .wrap,.journey{grid-template-columns:1fr;gap:32px}.journey aside{position:static}.journey aside p{max-width:none}
+.cards{grid-template-columns:1fr}.project{padding:24px}.project h3{font-size:28px}.project p{font-size:16px}.artmark{width:42px;height:42px}
+.entry{grid-template-columns:110px 1fr 18px;gap:5px 10px}.entry span:nth-child(3){grid-row:2;grid-column:1/3}
+.entry svg{grid-row:1/3;grid-column:3}
+#counthelp{font-size:12px}.education{grid-template-columns:1fr;gap:18px}
+footer{padding-top:62px}footer .links{gap:18px}
+}
+@media(max-width:480px){
+.hero .eyebrow,.eyebrow{font-size:10.5px}.intro .links{gap:16px}.intro .link{font-size:13px;gap:3px}.intro .pill{font-size:14px;gap:9px;padding:14px 16px}
+.intro h1{font-size:16.8vw}.intro p{font-size:16px}.hero{padding-top:43px}
+.block{padding-block:60px}.switch{gap:17px}.switch button{font-size:14px;padding-inline:0}
+.sectop{margin-bottom:27px}.stats{column-gap:18px}
+#tabs button{padding:6px 11px}figcaption .caps{font-size:9px}
+#tour{gap:10px;padding:7px 10px}#tourstep{min-width:100px;font-size:12px}#tour .pill{padding:10px 13px}
+.labs p{font-size:16px}footer .pill{font-size:14px;padding:14px 18px;gap:10px}
+}
+@media(max-width:370px){.intro .links{gap:12px}.intro .link{font-size:12px}.intro .link svg{display:none}.intro .pill{padding:12px 14px}.switch{gap:12px}.switch button{font-size:13px}.sim{padding:17px}.top .pill{padding:9px 12px}.footerline{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#work">Skip to the work</a>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol viewBox="0 0 24 24" id="right"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="left"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="ext"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol viewBox="0 0 24 24" id="up"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="cross"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol viewBox="0 0 24 24" id="plus"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol viewBox="0 0 24 24" id="spin"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="menu"><path d="M2 8h20M2 16h20"/></symbol>
+</defs></svg>
+<header><div class="wrap top between">
+<a href="#top" class="monogram" aria-label="Divyesh Sonawane, home">DS<span></span></a>
+<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#lab">Playground</a><a href="#journey">Journey</a></nav>
+<div class="links"><a class="pill" href="#contact">Get in touch <svg><use href="#ext"/></svg></a><button id="hamb" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button></div>
+</div></header>
+<main>
+<div class="wrap">
+<div class="hero">
+<div class="intro"><div class="eyebrow">AI Product Manager &amp; Builder</div>
+<h1>Divyesh<br>Sonawane<span class="accent">.</span></h1>
+<p>I lead AI products at <strong>Indegene</strong> in Mumbai. I build agents that help pharma teams turn scattered requests into clear, actionable briefs.</p>
+<div class="links"><button id="start" class="pill">Take the tour <svg><use href="#right"/></svg></button>
+<a class="link" href="https://github.com/divyeshsonawane18-commits" target="_blank" rel="noopener">GitHub <svg><use href="#ext"/></svg></a>
+<a class="link" href="https://www.linkedin.com/in/divyesh-sonawane-90a137111/" target="_blank" rel="noopener">LinkedIn <svg><use href="#ext"/></svg></a></div>
+</div>
+<figure class="art">
+<div class="frame"><span class="cross"></span><span class="cross tr"></span><span class="cross bl"></span><span class="cross br"></span>
+<canvas id="form" tabindex="0" aria-label="Interactive wire sculpture. Drag horizontally or use arrow keys to rotate."></canvas></div>
+<figcaption class="between"><div class="caps" aria-live="polite"><span class="num" id="fig">Fig. 01</span> / <span id="formname">Orchestration</span></div>
+<div class="arrows"><button id="less" aria-label="Previous sculpture" class="round"><svg><use href="#left"/></svg></button><button id="plusform" aria-label="Next sculpture" class="round"><svg><use href="#right"/></svg></button></div></figcaption>
+</figure>
+</div>
+<div class="kpis" aria-label="Enterprise outcomes at Indegene">
+<div><strong>2.7×</strong><p>Platform revenue growth</p></div>
+<div><strong>$2.5M+</strong><p>Business impact</p></div>
+<div><strong>37%</strong><p>Less manual effort</p></div>
+<div><strong>5,000+</strong><p>People trained</p></div>
+</div></div>
+<section id="work" class="wrap block" aria-labelledby="wh">
+<div class="between sectop"><div><div class="eyebrow">01 / Enterprise work</div><h2 id="wh">What I lead at Indegene</h2></div>
+<p>Three products follow a request from the brand manager’s inbox to the team delivering the work.</p></div>
+<div class="switch" id="workSwitch" role="group" aria-label="Enterprise products"><button aria-pressed="true">LISA</button><button aria-pressed="false">NEXA</button><button aria-pressed="false">NEXT Collaborator</button></div>
+<div class="workpane" aria-live="polite"><div id="workCopy"></div><div class="graph"><div class="between"><span class="caps">Sample workflow</span><span class="micro" id="example"></span></div><div id="inbox"></div><div class="route" id="route"></div><div class="result" id="result"></div></div></div>
+</section>
+<section class="tint block" id="projects" aria-labelledby="ph"><div class="wrap">
+<div class="between sectop"><div><div class="eyebrow">02 / Independent projects</div><h2 id="ph">What I’m building</h2></div>
+<div class="status" id="health"><span class="dot"></span><span id="source" role="status">GitHub snapshot · 21 Dec 2026</span><button class="round" id="refresh" aria-label="Refresh GitHub data"><svg><use href="#spin"/></svg></button></div></div>
+<div class="stats"><div class="stat"><b id="apps">3</b> Projects</div><div class="stat"><b id="features">9</b> Features</div><div class="stat"><b id="commits">3</b> Commits</div><button id="counthelp">How I count</button></div>
+<div id="grid" class="cards"></div><button id="moreProjects" class="link under" hidden style="margin:22px auto 0">Show all projects</button>
+<div class="log"><div class="between"><h3>Build log</h3><div id="tabs" role="group" aria-label="Filter build log">
+<button aria-pressed="true">All</button><button aria-pressed="false">Projects</button><button aria-pressed="false">Features</button><button aria-pressed="false">Commits</button></div></div>
+<div id="entries"></div><button id="more" class="link under" hidden>Show more</button></div>
+<noscript>Enable JavaScript to use the live dashboard, or <a href="https://github.com/divyeshsonawane18-commits">visit GitHub</a>.</noscript>
+</div></section>
+<section id="lab" class="labs" aria-labelledby="lh">
+<div class="wrap"><div><div class="eyebrow">03 / Interactive playground</div>
+<h2 id="lh">When does an agent need a human?</h2>
+<p>Try a decision I work on. At or above a confidence threshold, an agent can accept a field automatically. Raise the threshold to catch more mistakes and watch the review queue grow.</p>
+<button id="benchmark" class="link under">See the BriefAgent benchmark <svg><use href="#right"/></svg></button></div>
+<div class="sim">
+<div class="between"><label for="cut">Auto-accept at or above</label><output id="pct" for="cut">80%</output></div>
+<input id="cut" type="range" min="50" max="100" value="80">
+<div id="bar" aria-hidden="true"></div><div class="triplet"><div><b id="good">11</b><span>Correct accepts</span></div><div><b id="bad">2</b><span>Wrong accepts</span></div><div><b id="human">7</b><span>For review</span></div></div>
+<div class="between"><label for="slots">Review capacity</label><input id="slots" type="number" min="0" max="20" value="10"></div>
+<p id="queue" role="status"></p><button id="inspect">Inspect all 20 synthetic fields</button></div>
+</div></section>
+<section id="journey" class="wrap block" aria-labelledby="jh">
+<div class="journey"><aside><div class="eyebrow">04 / My journey</div><h2 id="jh">From factory floors to AI agents</h2>
+<p>I started out commissioning industrial drives. The people running the equipment needed to know when to trust it and what to do when it failed. That same question guides my product decisions today.</p>
+</aside><div id="timeline"></div></div>
+<div class="education">
+<div><span class="micro">2026 · In progress</span><strong>Executive Post Graduate Programme in Applied AI and Agentic AI</strong><p>IIIT Bangalore</p></div>
+<div><span class="micro">2021</span><strong>MBA in Business Design and Innovation</strong><p>Welingkar Institute, Bangalore</p></div>
+<div><span class="micro">2016</span><strong>BE in Instrumentation and Control</strong><p>D.Y. Patil College of Engineering, Pune</p></div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap"><div class="eyebrow">Contact / Mumbai, India</div>
+<h2>Let’s compare notes<span class="accent">.</span></h2>
+<p>Working on AI agents, enterprise products or a customer deployment? I’d love to hear what you’re trying to solve.</p>
+<div class="links"><a class="pill" href="mailto:divyeshsonawane18@gmail.com">Email me <svg><use href="#ext"/></svg></a><a class="link" href="https://www.linkedin.com/in/divyesh-sonawane-90a137111/">LinkedIn <svg><use href="#ext"/></svg></a><a class="link" href="https://github.com/divyeshsonawane18-commits">GitHub <svg><use href="#ext"/></svg></a></div>
+<div class="footerline between"><span>© <span id="year">2026</span> Divyesh Sonawane</span><a href="#top" class="link">Back to top <svg><use href="#up"/></svg></a></div></div></footer>
+<div id="tour" hidden role="group" aria-label="Guided tour">
+<button class="round" id="prev" aria-label="Previous stop"><svg><use href="#left"/></svg></button><div id="tourstep" aria-live="polite"></div><button class="pill hot" id="next"></button><button id="exit" aria-label="End tour"><svg><use href="#cross"/></svg></button></div>
+<dialog id="modal" aria-labelledby="mtitle"><div class="between"><div id="mtag" class="eyebrow"></div><button id="close" aria-label="Close window" class="round"><svg><use href="#cross"/></svg></button></div><h3 id="mtitle"></h3><div id="mbody"></div></dialog>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const link=(url,label,cls='link')=>'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' '+icon('ext')+'</a>';
+function openPanel(tag,title,html){
+  $('mtag').textContent=tag;$('mtitle').textContent=title;$('mbody').innerHTML=html;
+  $('modal').showModal();$('modal').scrollTop=0;
+}
+$('close').onclick=()=>$('modal').close();
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+$('year').textContent=new Date().getFullYear();
+const work=[
+ ['Brand teams · LISA','A brief starts in an email.','A product launch brief might arrive over five replies. A date changes, an audience is missing, and a project manager has to piece it together.','I led LISA from concept to production. Its briefing agent reads the thread, fills in the form and asks one question at a time. I set the rules for when a person needs to confirm an answer.','Eight specialised agents support brand teams. The wider platform grew revenue 2.7× and cut manual effort by 37%.','“Please make that 14 slides instead of 10. We’ll confirm the market tomorrow.”','Briefing agent → Update the brief',[['Asset','Slide deck'],['Slide count','14 · revised'],['Market','Ask the requester']]],
+ ['Project managers · NEXA','Catch gaps before kickoff.','A project can look ready until someone compares the latest brief with the scope already agreed. That discovery is expensive once production begins.','I lead NEXA, an internal assistant for project managers. Its validator checks a new brief against similar projects and flags missing information, contradictions and unclear requirements.','The project manager decides which differences warrant a follow-up.','“Reuse last quarter’s website brief for a new campaign in two countries.”','Project validator → Compare requirements',[['Markets requested','2'],['Local versions listed','1'],['Next question','Which second market?']]],
+ ['Delivery teams · NEXT Collaborator','Keep approvals visible.','A campaign file can pass between a brand team, a delivery partner and a reviewer. One missing approval can leave the next team working from an old version.','I owned the workflow product and shipped asset validation, file review, purchase order management and support for multiple vendors.','I worked on the commercial model as well, packaging capabilities into Standard and Advanced tiers.','“Version 3 is ready. Can the second vendor begin localisation?”','File review → Check the handoff',[['Latest file','Version 3'],['Last approval','Version 2'],['Next step','Review version 3']]]
+];
+function selectWork(i){
+ const [a,b,c,d,e,f,g,h]=work[i];
+ [...$('workSwitch').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+ $('workCopy').innerHTML='<div class="caps">'+a+'</div><h3>'+b+'</h3><p>'+c+'</p><p>'+d+'</p><p>'+e+'</p>';
+ $('example').textContent='0'+(i+1)+' / 03';$('inbox').textContent=f;$('route').textContent=g;
+ $('result').innerHTML=h.map(([k,v],j)=>'<div><span>'+k+'</span><b class="'+(j===2?'needs':'')+'">'+v+'</b></div>').join('');
+}
+[...$('workSwitch').children].forEach((el,i)=>el.onclick=()=>selectWork(i));selectWork(0);
+const jobs=[
+ ['Jan 2026 – Present','Indegene','Associate Manager, Commercial AI and Transform AI','I lead AI strategy for a business unit serving 15 pharma clients. I work with customers and engineering teams to decide which tasks an agent can take on, how we evaluate it and where we need human review. I also led 15 transformation programmes and trained over 5,000 people.'],
+ ['Oct 2023 – Dec 2025','Indegene','Product Lead, Gen AI','I took LISA from a concept to a platform with eight specialised agents. We designed the briefing experience around the way people already worked, adding email, voice and multilingual input. I designed five layers of context to support more than 70 use cases.'],
+ ['Dec 2021 – Oct 2023','Indegene','Senior Product Analyst','I owned a B2B campaign platform and worked on product adoption and commercial growth. I also automated more than 120 recurring analytics workflows with UiPath, saving over $87,000 annually.'],
+ ['May 2021 – Dec 2021','Infosys','ServiceNow Associate Consultant','I helped get a delayed enterprise implementation back on track by translating conflicting requirements into a prioritised backlog. We agreed on scope with the client and delivered all commitments on time.'],
+ ['Jun 2018 – Jul 2019','eClinicalWorks','Strategic Account Manager','I worked with US clinics to fit electronic health records into their daily routines. I owned adoption, expansion and renewals, growing revenue by 31% and retaining 92% of clients.'],
+ ['Jan 2017 – Jun 2018','Hitachi Hi-Rel Power Electronics','Customer Support Engineer','I commissioned variable frequency drives in cement, steel, paper and power plants. I taught operators how to diagnose faults and maintain the equipment after our team left the site.']
+];
+$('timeline').innerHTML=jobs.map(([when,co,job,detail],i)=>'<details '+(i?'':'open')+'><summary><span class="between"><span><span class="micro">'+when+'</span><b>'+co+'</b><span class="job">'+job+'</span></span><span class="round">'+icon('plus')+'</span></span></summary><p>'+detail+'</p></details>').join('');
+let step=-1;
+const stops=['work','projects','lab','journey'],titles=['Work','Projects','Playground','Journey'];
+function nav(toggle=false){$('nav').classList.toggle('open',toggle);$('hamb').setAttribute('aria-expanded',toggle)}
+$('hamb').onclick=()=>nav(!$('nav').classList.contains('open'));
+function stopTour(){step=-1;$('tour').hidden=true}
+function go(i){
+ if(i>=stops.length){stopTour();$('contact').scrollIntoView();$('contact').querySelector('a').focus({preventScroll:true});return}
+ step=i;$('tour').hidden=false;$('prev').disabled=!i;
+ $('tourstep').innerHTML='<span>0'+(i+1)+'/04</span>'+titles[i];
+ $('next').innerHTML=(i===3?'Finish':'Next')+' '+icon('right');
+ const dest=$(stops[i]);dest.scrollIntoView({block:'start'});$('next').focus({preventScroll:true})
+}
+$('start').onclick=()=>go(0);$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);$('exit').onclick=stopTour;
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>{stopTour();nav()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open){nav();stopTour()}});
+function active(){const i=stops.findIndex(id=>{let r=$(id).getBoundingClientRect();return r.top<=innerHeight*.35&&r.bottom>innerHeight*.35});[...$('nav').children].forEach((a,j)=>a.classList.toggle('active',j===i))}
+window.addEventListener('scroll',active,{passive:true});active();
+</script>
+<script>
+const owner='divyeshsonawane18-commits',base='https://github.com/'+owner;
+const snapshot='2026-12-21',cacheKey='ds-portfolio-feed-v4';
+const originData=[
+ ['AgentEvalLab','f15836cbd6b954de0264daf92480aeafe8ad0012','38','Find out which fields an agent got wrong, whether confidence is reliable and what changed between versions.',['Python','Agent evaluation'],['Field-level scoring','Confidence calibration','Human review queue']],
+ ['BriefAgent','2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444','37','Turn an email thread into a validated brief and ask only for details the sender still needs to confirm.',['Python','Information extraction'],['Asset type detection','Field validation','One-question follow-ups']],
+ ['Jatra','8941859cc991e664de9d8ffc76e0cc5e87bafbd5','37','Plan a trip around a traveller’s interests and budget. Inspect how four specialist agents work together.',['Python','Multi-agent planning'],['Interest-based ranking','Daily itinerary planning','Budget replanning']]
+];
+const seed=originData.map(([name,sha,sec,desc,tags,features])=>{
+ const time='2026-12-12T09:22:'+sec+'Z',url=base+'/'+name;
+ return {name,desc,tags,url,time,features:features.map(title=>({title,time,url:url+'#readme'})),commits:[{time,title:'Initial release',url:url+'/commit/'+sha}]}
+});
+const clean=s=>(s||'').split(/\r?\n/)[0].trim().slice(0,180);
+const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function eligible(repo){
+ const omit=['divyesh-sonawane-work',owner];
+ const topics=repo.topics||[];
+ return repo.owner?.login===owner&&!repo.private&&!repo.fork&&!repo.archived&&!repo.disabled&&repo.size>0&&!omit.includes(repo.name)&&!topics.includes('portfolio-hide')&&(seed.some(p=>p.name===repo.name)||repo.created_at>=snapshot||topics.includes('portfolio'))
+}
+function collect(repo,commits=[],releases=[]){
+ const known=seed.find(s=>s.name===repo.name);
+ const url=base+'/'+encodeURIComponent(repo.name);
+ const time=known?.time||repo.created_at;
+ const project={name:repo.name,url,time,desc:known?.desc||clean(repo.description)||'Open the repository for the project README and implementation.',tags:known?.tags||[repo.language,...(repo.topics||[]).filter(k=>k!=='portfolio')].filter(Boolean).slice(0,3),features:[...(known?.features||[])],commits:[]};
+ const items=[];
+ for(const c of commits){
+  if(!c.commit?.committer?.date||!c.sha)continue;
+  const row={time:c.commit.committer.date,url:url+'/commit/'+encodeURIComponent(c.sha),title:clean(c.commit.message)};
+  items.push(row);project.commits.push(row)
+ }
+ for(const r of releases){
+  if(r.draft||r.prerelease||!r.published_at)continue;
+  items.push({title:clean(r.name||r.tag_name),url:url+'/releases/tag/'+encodeURIComponent(r.tag_name),time:r.published_at,desc:clean(r.body)})
+ }
+ if(!project.commits.length&&known)project.commits=known.commits;
+ const extras=new Map();
+ for(const row of items.sort((a,b)=>a.time.localeCompare(b.time))){
+  const m=/^(feat(?:ure)?|app)(?:\(([^)]+)\))?!?\s*:\s*(.+)$/i.exec(row.title);
+  if(!m)continue;
+  const title=m[3].trim(),id=key(title);
+  if(!id)continue;
+  if(m[1].toLowerCase()==='app'){
+   if(id===key(project.name)){if(row.desc)project.desc=row.desc;continue}
+   if(!extras.has(id)||row.desc)extras.set(id,{name:title,url:row.url,time:row.time,desc:row.desc||'Application in '+repo.name+'. Open the source to explore it.',tags:[repo.name],features:[],commits:[]})
+  }else{
+   const label=m[2]?m[2]+' · '+title:title;
+   if(!project.features.some(a=>key(a.title)===key(label)))project.features.push({...row,title:label})
+  }
+ }
+ return [project,...extras.values()]
+}
+function unique(data){
+ const found=new Map();for(const p of data.flat()){const k=key(p.name);if(!found.has(k)||p.commits.length)found.set(k,p)}return [...found.values()]
+}
+const fmtDay=d=>new Date(d).toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'});
+const marks=[
+ '<g transform="rotate(-28 32 32)">'+[0,1,2,3,4,5].map(i=>'<ellipse cx="'+(18+i*5.5)+'" cy="32" rx="12" ry="23"/>').join('')+'</g>',
+ [0,1,2,3,4].map(i=>'<path d="M6 '+(17+i*7)+' l26 -12 26 12 -26 12z"/>').join(''),
+ [0,1,2,3,4,5].map(i=>'<ellipse cx="32" cy="32" rx="11" ry="27" transform="rotate('+i*30+' 32 32)"/>').join(''),
+ [0,1,2,3].map(i=>'<rect x="'+(6+i*5)+'" y="'+(6+i*5)+'" width="36" height="36" rx="5"/>').join('')];
+let projects=seed,filter='All',limit=5,expanded=false;
+function display(){
+ const features=projects.flatMap(p=>p.features),commits=projects.flatMap(p=>p.commits);
+ $('apps').textContent=projects.length;$('features').textContent=features.length;$('commits').textContent=commits.length;
+ $('grid').innerHTML=projects.slice(0,expanded?undefined:3).map((p,i)=>{
+ const ix=seed.findIndex(x=>x.name===p.name);
+ return '<button class="project" data-project="'+i+'"><span class="between"><svg class="artmark" viewBox="0 0 64 64" aria-hidden="true">'+marks[ix<0?3:ix]+'</svg><span class="round">'+icon('right')+'</span></span><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><span class="chips">'+p.tags.map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+'</span></button>'
+ }).join('');
+ $('moreProjects').hidden=projects.length<=3;$('moreProjects').textContent=expanded?'Show fewer projects':'View all '+projects.length+' projects';
+ renderLog();
+}
+$('moreProjects').onclick=()=>{expanded=!expanded;display()};
+$('grid').onclick=e=>{let item=e.target.closest('[data-project]');if(item)projectDetail(projects[Number(item.dataset.project)])};
+function projectDetail(p){
+ const detail={
+ AgentEvalLab:'<h4>Two bugs, three field errors</h4><p>BriefAgent missed two dates formatted as “March 3rd, 2027” and kept a request for 10 slides after the client changed it to 14. Fixing both issues improved field F1 by 2.8 percentage points.</p><table><tr><th>Metric</th><th>v0.1</th><th>v0.2</th></tr><tr><td>Precision</td><td>97.2%</td><td>98.6%</td></tr><tr><td>Recall</td><td>94.5%</td><td>98.6%</td></tr><tr><td>Field F1</td><td>95.8%</td><td>98.6%</td></tr></table><p>These are 84 field checks on eight fictional briefs used during development. The remaining error involved Germany and Spain. At 55% confidence the agent asked for confirmation.</p>'+link(base+'/AgentEvalLab/tree/main/examples','Compare the runs'),
+ BriefAgent:'<h4>One question at a time</h4><p>For a thread mentioning Germany now and Spain later, the agent selected Spain at 55% confidence. It asked for confirmation, so the requester could correct it before handoff.</p><p>The offline rules work without an API key. There is also an optional Claude integration. All examples are fictional.</p>'+link(base+'/BriefAgent/tree/main/samples','Read sample threads'),
+ Jatra:'<h4>What if the trip costs too much?</h4><p>The planner tries a lower travel tier and can remove costly stops. If the revised plan still exceeds the budget, it tells the traveller. A trace records how it made each decision.</p><p>The sample catalogue covers Jaipur, Goa and Udaipur. Prices are estimates and the tool makes no bookings.</p>'+link(base+'/Jatra/blob/main/tests/test_agents.py','Read the planning tests')
+ };
+ openPanel('Independent project',p.name,'<p>'+esc(p.desc)+'</p>'+(Object.hasOwn(detail,p.name)?detail[p.name]:'')+(p.features.length?'<h4>Features</h4><div class="chips">'+p.features.map(f=>'<a target="_blank" rel="noopener" class="chip" href="'+esc(f.url)+'">'+esc(f.title)+' ↗</a>').join('')+'</div>':'')+'<div class="links">'+link(p.url,'Explore on GitHub','pill')+'</div>');
+}
+function renderLog(){
+ const rows=[];
+ for(const p of projects){
+  rows.push({name:p.name,kind:'Project',title:p.name,time:p.time,url:p.url});
+  p.features.forEach(f=>rows.push({...f,kind:'Feature',name:p.name}));
+  p.commits.forEach(c=>rows.push({...c,kind:'Commit',name:p.name}));
+ }
+ rows.sort((a,b)=>Date.parse(b.time)-Date.parse(a.time));
+ const group=rows.filter(x=>filter==='All'||filter===x.kind+'s');
+ $('entries').innerHTML=group.slice(0,limit).map(r=>'<a class="entry" target="_blank" rel="noopener" href="'+esc(r.url)+'"><time>'+fmtDay(r.time)+'</time><span class="micro">'+r.kind+'</span><span>'+esc(r.title)+'</span><em>'+esc(r.kind==='Project'?r.tags||'Repository':r.name)+'</em>'+icon('ext')+'</a>').join('')||'<p>No entries in this category yet.</p>';
+ $('more').hidden=group.length<=limit;
+}
+[...$('tabs').children].forEach(el=>el.onclick=()=>{filter=el.textContent;limit=5;[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b===el));renderLog()});
+$('more').onclick=()=>{limit+=10;renderLog()};
+$('counthelp').onclick=()=>openPanel('GitHub activity','What the numbers mean','<h4>Projects</h4><p>My three original agent projects, new public projects since 21 December 2026 and selected older work. Forks and archived repositories are excluded. A named app in a shared repository can have its own entry.</p><h4>Features</h4><p>I documented nine capabilities in the three original projects. The feed also recognises named feature commits and releases, counting the same feature title once per project.</p><h4>Commits</h4><p>These are the default-branch commits in the current data window. The dashboard checks GitHub when it opens and uses saved data when offline. Dates are shown in India time.</p><p>The feed checks up to 100 repositories, with detailed history for the 15 most recently updated eligible repositories and up to 100 commits and 100 releases per repository.</p>');
+const api='https://api.github.com';
+async function readAPI(path){
+ const res=await fetch(api+path,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(8500)});
+ if(!res.ok)throw Error(String(res.status));const a=await res.json();if(!Array.isArray(a))throw Error('Data unavailable');return a
+}
+function state(copy,live=false){$('source').textContent=copy;$('health').dataset.live=String(live)}
+let saved=null;
+try{saved=JSON.parse(localStorage.getItem(cacheKey));if(saved?.data?.length&&saved.data.every(p=>[p,...p.features,...p.commits].every(x=>x.url.startsWith(base+'/')))){projects=saved.data;state('Saved · '+fmtDay(saved.at))}else saved=null}catch{saved=null}
+display();
+async function sync(){
+ $('refresh').disabled=true;state('Checking GitHub…');
+ try{
+  const repos=(await readAPI('/users/'+owner+'/repos?type=owner&sort=pushed&per_page=100')).filter(eligible);
+  if(!repos.length)throw Error('No public data');
+  const groups=[];let incomplete=false;
+  for(let i=0;i<repos.length;i+=3){
+   const batch=await Promise.all(repos.slice(i,i+3).map(async(r,j)=>{
+    const prefix='/repos/'+owner+'/'+encodeURIComponent(r.name);
+    if(i+j>=15)return saved?.byRepo?.[r.name]||collect(r);
+    const [co,re]=await Promise.allSettled([readAPI(prefix+'/commits?per_page=100'),readAPI(prefix+'/releases?per_page=100')]);
+    if(co.status==='rejected'||re.status==='rejected'){
+      incomplete=true;
+      if(!co.value&&!re.value&&saved?.byRepo?.[r.name])return saved.byRepo[r.name];
+    }
+    return collect(r,co.value,re.value)
+   }));
+   groups.push(...batch)
+  }
+  const all=unique(groups);
+  const last=p=>Math.max(...[p,...p.features,...p.commits].map(v=>Date.parse(v.time)));
+  projects=all.sort((a,b)=>last(b)-last(a));display();
+  state(incomplete?'Partial GitHub data · '+fmtDay(new Date()):'GitHub · Updated '+fmtDay(new Date()),!incomplete);
+  if(!incomplete)try{saved={at:Date.now(),data:projects,byRepo:Object.fromEntries(repos.map((r,i)=>[r.name,groups[i]]))};localStorage.setItem(cacheKey,JSON.stringify(saved))}catch{}
+ }catch{state(saved?'Saved · '+fmtDay(saved.at):'GitHub snapshot · 21 Dec 2026')}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').onclick=sync;
+if(!saved||Date.now()-saved.at>900000)sync();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('refresh').disabled&&(!saved||Date.now()-saved.at>3600000))sync()});
+const rows=[99,98,97,96,95,94,93,91,90,89,86,83,80,79,76,73,70,64,59,51].map((score,i)=>({score,ok:![5,10,13,16,17,19].includes(i),name:'Brief '+(1+Math.floor(i/5))+' · '+['Market','Audience','Channel','Deadline','Language'][i%5]}));
+function simulate(t){return rows.map(r=>r.score<t?'review':r.ok?'correct':'wrong')}
+function updateLab(){
+ const t=+$('cut').value,v=$('slots').value,groups=simulate(t);
+ const [g,b,h]=['correct','wrong','review'].map(x=>groups.filter(y=>y===x).length);
+ $('pct').value=t+'%';$('good').textContent=g;$('bad').textContent=b;$('human').textContent=h;
+ $('bar').innerHTML=groups.map(x=>'<i class="'+x+'"></i>').join('');
+ const excess=h-Number(v),invalid=!v||!Number.isInteger(+v)||+v<0||+v>20;
+ $('queue').classList.toggle('alert',invalid||excess>0);
+ $('queue').textContent=invalid?'Enter a whole number from 0 to 20.':excess>0?'Over capacity · '+excess+' pending':excess===0?'At capacity · no backlog':'Within capacity · '+(-excess)+' free';
+}
+$('cut').oninput=updateLab;$('slots').oninput=updateLab;updateLab();
+$('inspect').onclick=()=>{const group=simulate(+$('cut').value);openPanel('Illustration · synthetic data','Field decisions at '+$('cut').value+'%','<p>These 20 invented examples illustrate a two-way routing rule. The BriefAgent benchmark uses a separate dataset.</p><table><tr><th>Field</th><th>Score</th><th>Truth</th><th>Route</th></tr>'+rows.map((r,i)=>'<tr><td>'+r.name+'</td><td>'+r.score+'%</td><td>'+(r.ok?'Correct':'Wrong')+'</td><td>'+(group[i]==='review'?'Review':'Accept')+'</td></tr>').join('')+'</table>')};
+$('benchmark').onclick=()=>projectDetail(seed[0]);
+</script><script>
+// Three closed parametric curves, drawn as a set of cross sections.
+(()=>{
+const el=$('form'),g=el.getContext('2d');
+if(!g)return;
+const TAU=2*Math.PI,{cos,sin}=Math;
+let which=0,angle=.05,pitch=-.06,start=null,scheduled=false;
+function point(t){
+ if(which===0)return [sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-1.12*sin(3*t)];
+ if(which===1)return [2.5*cos(t),1.5*sin(2*t),1.02*sin(t)];
+ return [(2.16+.54*cos(4*t))*cos(t),(2.16+.54*cos(4*t))*sin(t),1.14*sin(4*t)];
+}
+const minus=(a,b)=>a.map((v,i)=>v-b[i]);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function unit(a){let m=Math.hypot(...a);return a.map(v=>v/m)}
+function draw(){
+ scheduled=false;
+ const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+ const dpi=Math.min(2.5,Math.max(1.65,devicePixelRatio||1));
+ if(el.width!==Math.round(w*dpi)||el.height!==Math.round(h*dpi)){el.width=Math.round(w*dpi);el.height=Math.round(h*dpi)}
+ g.setTransform(dpi,0,0,dpi,0,0);g.clearRect(0,0,w,h);
+ const a=angle,b=pitch,c=[-.29,-.44,.12][which];
+ const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),cc=cos(c),sc=sin(c);
+ function rotate([x,y,z]){
+  let X=x*ca-z*sa,Z=z*ca+x*sa,Y=y*cb-Z*sb;
+  return [X*cc-Y*sc,Y*cc+X*sc,Z*cb+y*sb]
+ }
+ const n=[264,202,208][which],m=56,mesh=[];
+ let lx=Infinity,rx=-Infinity,ly=Infinity,ry=-Infinity;
+ for(let i=0;i<n;i++){
+  const t=i/n*TAU,O=point(t),T=unit(minus(point(t+.001),point(t-.001))),U=unit(cross(T,[0,0,1])),V=cross(T,U);
+  const r=[.864+.03*cos(6*t),.79,.675][which];
+  const ring=[];
+  for(let j=0;j<m;j++){
+   const f=TAU*j/m;
+   const N=U.map((x,k)=>x*cos(f)+V[k]*sin(f));
+   const [x,y,z]=rotate(O.map((v,k)=>v+r*N[k]));
+   const [nx,ny,nz]=rotate(N);
+   lx=Math.min(x,lx);rx=Math.max(x,rx);ly=Math.min(y,ly);ry=Math.max(y,ry);
+   ring.push({x,y,z,nx,ny,nz})
+  }
+  mesh.push(ring)
+ }
+ const scale=Math.min(.95*w/(rx-lx),.937*h/(ry-ly)),faces=[];
+ for(let ring of mesh)for(let v of ring){
+  v.x=(v.x-(rx+lx)/2)*scale+w/2;v.y=(v.y-(ry+ly)/2)*scale+h/2;
+ }
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+  const A=mesh[i][j],B=mesh[(i+1)%n][j],C=mesh[(i+1)%n][(j+1)%m],D=mesh[i][(j+1)%m];
+  const nz=(A.nz+B.nz+C.nz+D.nz)/4;
+  if(nz<-.09)continue;
+  const light=-.41*A.nx-.43*A.ny+.72*nz;
+  const z=(A.z+B.z+C.z+D.z)*.25;
+  faces.push({A,B,C,D,light,z,nz,j})
+ }
+ faces.sort((a,b)=>a.z-b.z);
+ const path=(A,B)=>{g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.stroke()};
+ g.lineJoin='round';
+ for(const {A,B,C,D,light,z,nz,j} of faces){
+  const shade=Math.max(0,Math.min(1,light*.70+.31+z*.13));
+  const R=Math.round(166+Math.min(1,shade*2.9)*89),G=Math.round(32+shade*115+shade**6*51),K=Math.round(4+shade*90+shade**6*62);
+  g.fillStyle=g.strokeStyle='rgb('+R+','+G+','+K+')';
+  g.lineWidth=.72;
+  g.beginPath();g.moveTo(A.x,A.y);g.lineTo(B.x,B.y);g.lineTo(C.x,C.y);g.lineTo(D.x,D.y);g.closePath();g.fill();g.stroke();
+  g.strokeStyle='rgba(126,25,1,'+(.52-.17*shade)+')';g.lineWidth=.68;path(A,B);
+  g.strokeStyle=shade<.29?'#791800':'#da3408';g.lineWidth=1.08;path(A,D);
+ }
+}
+function request(){if(!scheduled){scheduled=true;requestAnimationFrame(draw)}}
+function shape(n){which=(n+3)%3;angle=.05;pitch=-.06;$('fig').textContent='Fig. 0'+(which+1);$('formname').textContent=['Orchestration','Feedback','Evaluation'][which];request()}
+$('less').onclick=()=>shape(which-1);$('plusform').onclick=()=>shape(which+1);
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,angle,pitch]};
+el.onpointermove=e=>{if(start){angle=start[2]+(e.clientX-start[0])*.012;pitch=start[3]+(e.clientY-start[1])*.009;request()}};
+el.onlostpointercapture=el.onpointerup=el.onpointercancel=()=>start=null;
+el.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowRight')angle+=.2;if(e.key==='ArrowLeft')angle-=.2;if(e.key==='ArrowUp')pitch-=.2;if(e.key==='ArrowDown')pitch+=.2;request()}};
+new ResizeObserver(request).observe(el);request();
+})();
+</script></body></html>
