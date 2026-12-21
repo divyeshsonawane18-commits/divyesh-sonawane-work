@@ -234,6 +234,8 @@ footer{padding-top:62px}footer .links{gap:18px}
 }
 @media(max-width:370px){.intro .links{gap:12px}.intro .link{font-size:12px}.intro .link svg{display:none}.intro .pill{padding:12px 14px}.switch{gap:12px}.switch button{font-size:13px}.sim{padding:17px}.top .pill{padding:9px 12px}.footerline{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.atlas-banner{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 26px;margin:0 0 22px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--paper)}.atlas-banner h3{font-size:24px;line-height:1.2;margin:7px 0}.atlas-banner p{margin:0;max-width:650px;color:var(--soft);font-size:15px}.atlas-banner .pill{flex-shrink:0}.atlas-banner .eyebrow{font-size:11px}@media(max-width:640px){.atlas-banner{align-items:flex-start;flex-direction:column;padding:20px;gap:14px}.atlas-banner .pill{margin:0}}
 </style>
 </head>
 <body id="top">
@@ -250,7 +252,7 @@ footer{padding-top:62px}footer .links{gap:18px}
 </defs></svg>
 <header><div class="wrap top between">
 <a href="#top" class="monogram" aria-label="Divyesh Sonawane, home">DS<span></span></a>
-<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#lab">Playground</a><a href="#journey">Journey</a></nav>
+<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="architecture/">Architecture</a><a href="#lab">Playground</a><a href="#journey">Journey</a></nav>
 <div class="links"><a class="pill" href="#contact">Get in touch <svg><use href="#ext"/></svg></a><button id="hamb" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button></div>
 </div></header>
 <main>
@@ -286,6 +288,7 @@ footer{padding-top:62px}footer .links{gap:18px}
 <div class="between sectop"><div><div class="eyebrow">02 / Independent projects</div><h2 id="ph">What I’m building</h2></div>
 <div class="status" id="health"><span class="dot"></span><span id="source" role="status">GitHub snapshot · 21 Dec 2026</span><button class="round" id="refresh" aria-label="Refresh GitHub data"><svg><use href="#spin"/></svg></button></div></div>
 <div class="stats"><div class="stat"><b id="apps">3</b> Projects</div><div class="stat"><b id="features">9</b> Features</div><div class="stat"><b id="commits">3</b> Commits</div><button id="counthelp">How I count</button></div>
+<div class="atlas-banner" aria-label="Engineering Atlas"><div><span class="eyebrow">Explore the code</span><h3>Engineering Atlas</h3><p>Step through the architecture of BriefAgent, Jatra and AgentEvalLab. Inspect the agents, data flows, evaluation loops and the source behind each component.</p></div><a class="pill" href="architecture/">Explore architecture</a></div>
 <div id="grid" class="cards"></div><button id="moreProjects" class="link under" hidden style="margin:22px auto 0">Show all projects</button>
 <div class="log"><div class="between"><h3>Build log</h3><div id="tabs" role="group" aria-label="Filter build log">
 <button aria-pressed="true">All</button><button aria-pressed="false">Projects</button><button aria-pressed="false">Features</button><button aria-pressed="false">Commits</button></div></div>
@@ -372,7 +375,7 @@ function go(i){
 $('start').onclick=()=>go(0);$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);$('exit').onclick=stopTour;
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>{stopTour();nav()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open){nav();stopTour()}});
-function active(){const i=stops.findIndex(id=>{let r=$(id).getBoundingClientRect();return r.top<=innerHeight*.35&&r.bottom>innerHeight*.35});[...$('nav').children].forEach((a,j)=>a.classList.toggle('active',j===i))}
+function active(){const i=stops.findIndex(id=>{let r=$(id).getBoundingClientRect();return r.top<=innerHeight*.35&&r.bottom>innerHeight*.35});[...$('nav').children].forEach(a=>a.classList.toggle('active',i>=0&&a.getAttribute('href')==='#'+stops[i]))}
 window.addEventListener('scroll',active,{passive:true});active();
 </script>
 <script>
@@ -454,7 +457,7 @@ function projectDetail(p){
  BriefAgent:'<h4>One question at a time</h4><p>For a thread mentioning Germany now and Spain later, the agent selected Spain at 55% confidence. It asked for confirmation, so the requester could correct it before handoff.</p><p>The offline rules work without an API key. There is also an optional Claude integration. All examples are fictional.</p>'+link(base+'/BriefAgent/tree/main/samples','Read sample threads'),
  Jatra:'<h4>What if the trip costs too much?</h4><p>The planner tries a lower travel tier and can remove costly stops. If the revised plan still exceeds the budget, it tells the traveller. A trace records how it made each decision.</p><p>The sample catalogue covers Jaipur, Goa and Udaipur. Prices are estimates and the tool makes no bookings.</p>'+link(base+'/Jatra/blob/main/tests/test_agents.py','Read the planning tests')
  };
- openPanel('Independent project',p.name,'<p>'+esc(p.desc)+'</p>'+(Object.hasOwn(detail,p.name)?detail[p.name]:'')+(p.features.length?'<h4>Features</h4><div class="chips">'+p.features.map(f=>'<a target="_blank" rel="noopener" class="chip" href="'+esc(f.url)+'">'+esc(f.title)+' ↗</a>').join('')+'</div>':'')+'<div class="links">'+link(p.url,'Explore on GitHub','pill')+'</div>');
+ openPanel('Independent project',p.name,'<p>'+esc(p.desc)+'</p>'+(Object.hasOwn(detail,p.name)?detail[p.name]:'')+(p.features.length?'<h4>Features</h4><div class="chips">'+p.features.map(f=>'<a target="_blank" rel="noopener" class="chip" href="'+esc(f.url)+'">'+esc(f.title)+' ↗</a>').join('')+'</div>':'')+'<div class="links">'+link(p.url,'Explore on GitHub','pill')+({BriefAgent:'brief',Jatra:'jatra',AgentEvalLab:'eval'}[p.name]?'<a class="link" href="architecture/#'+{BriefAgent:'brief',Jatra:'jatra',AgentEvalLab:'eval'}[p.name]+'">Explore architecture</a>':'')+'</div>');
 }
 function renderLog(){
  const rows=[];
