@@ -1,6 +1,45 @@
 {
-  "at": 1797859092948,
+  "at": 1797900691016,
   "data": [
+    {
+      "name": "BriefAgent",
+      "url": "https://github.com/divyeshsonawane18-commits/BriefAgent",
+      "time": "2026-12-12T09:22:37Z",
+      "desc": "Turn an email thread into a validated brief and ask only for details the sender still needs to confirm.",
+      "tags": [
+        "Python",
+        "Information extraction"
+      ],
+      "features": [
+        {
+          "title": "Asset type detection",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
+        },
+        {
+          "title": "Field validation",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
+        },
+        {
+          "title": "One-question follow-ups",
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
+        }
+      ],
+      "commits": [
+        {
+          "time": "2026-12-21T18:18:16Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent/commit/437c621025b299a2650ca7f1261ebad936b36add",
+          "title": "Migrate BriefAgent to LangGraph with checkpointed human review"
+        },
+        {
+          "time": "2026-12-12T09:22:37Z",
+          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent/commit/2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444",
+          "title": "Initial release v0.1"
+        }
+      ]
+    },
     {
       "name": "AgentEvalLab",
       "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab",
@@ -65,40 +104,6 @@
         {
           "time": "2026-12-12T09:22:37Z",
           "url": "https://github.com/divyeshsonawane18-commits/Jatra/commit/8941859cc991e664de9d8ffc76e0cc5e87bafbd5",
-          "title": "Initial release v0.1"
-        }
-      ]
-    },
-    {
-      "name": "BriefAgent",
-      "url": "https://github.com/divyeshsonawane18-commits/BriefAgent",
-      "time": "2026-12-12T09:22:37Z",
-      "desc": "Turn an email thread into a validated brief and ask only for details the sender still needs to confirm.",
-      "tags": [
-        "Python",
-        "Information extraction"
-      ],
-      "features": [
-        {
-          "title": "Asset type detection",
-          "time": "2026-12-12T09:22:37Z",
-          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
-        },
-        {
-          "title": "Field validation",
-          "time": "2026-12-12T09:22:37Z",
-          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
-        },
-        {
-          "title": "One-question follow-ups",
-          "time": "2026-12-12T09:22:37Z",
-          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent#readme"
-        }
-      ],
-      "commits": [
-        {
-          "time": "2026-12-12T09:22:37Z",
-          "url": "https://github.com/divyeshsonawane18-commits/BriefAgent/commit/2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444",
           "title": "Initial release v0.1"
         }
       ]
