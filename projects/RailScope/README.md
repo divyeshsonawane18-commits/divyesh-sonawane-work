@@ -1,5 +1,7 @@
 # RailScope 🚆
 
+**RailScope now has its own [dedicated GitHub repository](https://github.com/divyeshsonawane18-commits/RailScope).** Star it, report issues, and follow current development there. This portfolio snapshot remains for archival reference.
+
 **A map-first train radar for India's Western Railway.**
 
 Explore reported train positions across Western Railway, search by train name or number, and inspect the latest service information and published coach formation.
