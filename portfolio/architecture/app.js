@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icons={overview:'MAP',brief:'BA',jatra:'JA',eval:'AE'};
+const icons={overview:'MAP',brief:'BA',jatra:'JA',eval:'AE',rail:'RS'};
 let p=projects[0],selected=null,query='',optional=true,zoom=1,trace=-1,view='diagram',feed=null,feedError=false;
 const NW=184,NH=76,DX=230,DY=145,MX=29,MY=39;
 function source(n){const repo=n.repo||p.repo;return GH+'/'+repo+'/blob/'+(reviewedRevisions[repo]||'main')+'/'+n.file+(n.line?'#L'+n.line:'')}
@@ -14,7 +14,7 @@ function nav(){ $('nav').innerHTML=projects.map(x=>'<button class="nav-btn '+(x.
  $('nav').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.project)));
 }
 function choose(id,fromHash=false){const next=projects.find(x=>x.id===id);if(!next)return;p=next;selected=null;trace=-1;query='';$('search').value='';view='diagram';optional=$('optional').checked; if(!fromHash)history.replaceState(null,'','#'+id);nav();renderHeader();renderFreshness();renderLegends();renderNotes();renderTabs();fitZoom();renderGraph();renderFiles();inspect();updateTrace();}
-function renderHeader(){ $('crumb').textContent=p.id==='overview'?'AI engineering projects':p.name;$('heading').textContent=p.name;$('summary').textContent=p.summary;const a=$('repo-link');a.href=p.repo?GH+'/'+p.repo:GH;a.textContent=p.repo?'View repository on GitHub':'View GitHub profile';$('meta').innerHTML=[p.version,...p.stack].map(s=>'<span class="chip">'+esc(s)+'</span>').join('');$('metrics').innerHTML=p.metrics.map(([v,l])=>'<div class="metric"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join('')}
+function renderHeader(){ $('crumb').textContent=p.id==='overview'?'AI engineering projects':p.name;$('heading').textContent=p.name;$('summary').textContent=p.summary;const a=$('repo-link');a.href=p.id==='rail'?GH+'/divyesh-sonawane-work/tree/11a114a5427f1da4dbbcdd3057e43f328b79b2d2/projects/RailScope':p.repo?GH+'/'+p.repo:GH;a.textContent=p.repo?'View repository on GitHub':'View GitHub profile';$('meta').innerHTML=[p.version,...p.stack].map(s=>'<span class="chip">'+esc(s)+'</span>').join('');$('metrics').innerHTML=p.metrics.map(([v,l])=>'<div class="metric"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join('')}
 function renderLegends(){let used=[...new Set(p.nodes.map(n=>n.kind))];$('legend').innerHTML=used.map(k=>'<span><i style="--c:'+kinds[k][1]+'"></i>'+esc(kinds[k][0])+'</span>').join('')+(p.edges.some(e=>e.optional)?'<span><b class="dash"></b>Optional / conditional</span>':'')}
 function renderNotes(){$('notes').innerHTML=p.notes.map(([h,d])=>'<article class="note"><h3>'+esc(h)+'</h3><p>'+esc(d)+'</p></article>').join('')}
 function fitZoom(){const d=dimensions();const available=$('viewport').clientWidth||700;zoom=Math.min(1.15,Math.max(.64,(available-18)/d.w));}
@@ -61,7 +61,7 @@ $('stop').onclick=()=>step(-1);
 window.addEventListener('resize',()=>{if(view==='diagram'){fitZoom();layout()}});
 window.addEventListener('hashchange',()=>choose(location.hash.substring(1)||'overview',true));
 function renderFreshness(){
- const el=$('source-status');const names=p.repo?[p.repo]:Object.keys(reviewedRevisions);
+ const el=$('source-status');if(p.id==='rail'){el.classList.remove('stale');el.textContent='Reviewed 23 Dec 2026 · pinned public source 11a114a · public beta';return}const names=p.repo?[p.repo]:Object.keys(reviewedRevisions).filter(n=>n!=='divyesh-sonawane-work');
  el.classList.remove('stale');
  const prefix='Reviewed 21 Dec 2026'+(p.repo?' · revision '+reviewedRevisions[p.repo].slice(0,7):'');
  if(feedError){el.textContent=prefix+' · latest revision check unavailable';return}
