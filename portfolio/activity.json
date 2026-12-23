@@ -1,6 +1,45 @@
 {
-  "at": 1798034798437,
+  "at": 1798067869188,
   "data": [
+    {
+      "name": "AgentEvalLab",
+      "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab",
+      "time": "2026-12-12T09:22:38Z",
+      "desc": "Find out which fields an agent got wrong, whether confidence is reliable and what changed between versions.",
+      "tags": [
+        "Python",
+        "Agent evaluation"
+      ],
+      "features": [
+        {
+          "title": "Field-level scoring",
+          "time": "2026-12-12T09:22:38Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
+        },
+        {
+          "title": "Confidence calibration",
+          "time": "2026-12-12T09:22:38Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
+        },
+        {
+          "title": "Human review queue",
+          "time": "2026-12-12T09:22:38Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
+        }
+      ],
+      "commits": [
+        {
+          "time": "2026-12-23T16:32:15Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab/commit/9df6bd9e35f71f996e311252fbcd473bd5d2f9ae",
+          "title": "AgentEval 0.2: independent product quality and release gate"
+        },
+        {
+          "time": "2026-12-12T09:22:38Z",
+          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab/commit/f15836cbd6b954de0264daf92480aeafe8ad0012",
+          "title": "Initial release v0.1"
+        }
+      ]
+    },
     {
       "name": "RailScope",
       "url": "https://github.com/divyeshsonawane18-commits/RailScope",
@@ -88,40 +127,6 @@
         {
           "time": "2026-12-12T09:22:37Z",
           "url": "https://github.com/divyeshsonawane18-commits/BriefAgent/commit/2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444",
-          "title": "Initial release v0.1"
-        }
-      ]
-    },
-    {
-      "name": "AgentEvalLab",
-      "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab",
-      "time": "2026-12-12T09:22:38Z",
-      "desc": "Find out which fields an agent got wrong, whether confidence is reliable and what changed between versions.",
-      "tags": [
-        "Python",
-        "Agent evaluation"
-      ],
-      "features": [
-        {
-          "title": "Field-level scoring",
-          "time": "2026-12-12T09:22:38Z",
-          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
-        },
-        {
-          "title": "Confidence calibration",
-          "time": "2026-12-12T09:22:38Z",
-          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
-        },
-        {
-          "title": "Human review queue",
-          "time": "2026-12-12T09:22:38Z",
-          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab#readme"
-        }
-      ],
-      "commits": [
-        {
-          "time": "2026-12-12T09:22:38Z",
-          "url": "https://github.com/divyeshsonawane18-commits/AgentEvalLab/commit/f15836cbd6b954de0264daf92480aeafe8ad0012",
           "title": "Initial release v0.1"
         }
       ]
