@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const app=fs.readFileSync(new URL('../web/app.js',import.meta.url),'utf8');
+const ctx={URLSearchParams,location:{search:''},Date,Map,Set,document:{createElement(tag){return {tag,children:[],setAttribute(){},append(...x){this.children.push(...x)}}}}};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL('../web/train-types.js',import.meta.url),'utf8')+'\n'+app.split('$("search").addEventListener("input"')[0],ctx);
+const rows=[{id:'12345',name:'Rajdhani',location:'reported'},{id:'91234',name:'Express',location:'unavailable'},{id:'12399',name:'Outside',location:'outside'},{id:'21230',name:'Complete',status:'COMPLETED'}];
+ctx.rows=rows;
+assert.deepEqual(Array.from(vm.runInContext('matchTrains(rows,"123").map(t=>t.id)',ctx)),['12345','91234']);
+assert.equal(vm.runInContext('matchTrains(rows,"RAJD").length',ctx),1);
+assert.equal(vm.runInContext('coachMarker(rows[0]).children.length',ctx),1);
+const html=fs.readFileSync(new URL('../web/index.html',import.meta.url),'utf8');
+assert.match(html,/<aside id="detail"[^>]+ hidden>/);assert.match(html,/role="combobox"/);assert.match(html,/id="trainResults"[^>]+hidden/);
+console.log('Map UI: partial number/name search, out-of-zone suppression, one-coach marker, hidden panel.');
