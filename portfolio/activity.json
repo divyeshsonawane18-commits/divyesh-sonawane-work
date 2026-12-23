@@ -1,6 +1,58 @@
 {
-  "at": 1797900691016,
+  "at": 1798034798437,
   "data": [
+    {
+      "name": "RailScope",
+      "url": "https://github.com/divyeshsonawane18-commits/RailScope",
+      "time": "2026-12-23T07:40:53Z",
+      "desc": "A map-first live train radar for Western Railway, India. Public beta with train discovery, RailCore API integration, and quota-aware caching.",
+      "tags": [
+        "JavaScript"
+      ],
+      "features": [],
+      "commits": [
+        {
+          "time": "2026-12-23T07:42:47Z",
+          "url": "https://github.com/divyeshsonawane18-commits/RailScope/commit/a57c1aaafd005e5d33b9c339f1cfc7c3cedaff45",
+          "title": "Add reviewed source: worker/radar.mjs"
+        },
+        {
+          "time": "2026-12-23T07:42:43Z",
+          "url": "https://github.com/divyeshsonawane18-commits/RailScope/commit/963e51f94549b46fcb458f4e79c90fdc14ea4939",
+          "title": "Add reviewed source: worker/backend.mjs"
+        },
+        {
+          "time": "2026-12-23T07:42:36Z",
+          "url": "https://github.com/divyeshsonawane18-commits/RailScope/commit/520da0b87de85559585ef1c527864e458e85b842",
+          "title": "Add reviewed source: web/train-types.js"
+        },
+        {
+          "time": "2026-12-23T07:42:31Z",
+          "url": "https://github.com/divyeshsonawane18-commits/RailScope/commit/84d5dbab15ea57f62e9f435fa08161e147f02be0",
+          "title": "Add reviewed source: web/app.js"
+        },
+        {
+          "time": "2026-12-23T07:42:26Z",
+          "url": "https://github.com/divyeshsonawane18-commits/RailScope/commit/83143838aa0ebc50a2a8828c020aeead38bf635f",
+          "title": "Add reviewed source: tests/radar.test.mjs"
+        },
+        {
+          "time": "2026-12-23T07:42:21Z",
+          "url": "https://github.com/divyeshsonawane18-commits/RailScope/commit/e7a47079f5e6072283dc576468d018202f8fc9a9",
+          "title": "Add reviewed source: tests/map-ui.test.mjs"
+        },
+        {
+          "time": "2026-12-23T07:42:16Z",
+          "url": "https://github.com/divyeshsonawane18-commits/RailScope/commit/5ec25d177494631684a0d4886950ecac92f16f57",
+          "title": "Add reviewed source: drizzle/0001_radar_cache.sql"
+        },
+        {
+          "time": "2026-12-23T07:42:06Z",
+          "url": "https://github.com/divyeshsonawane18-commits/RailScope/commit/aaf63108f9b8019574fb1f8c0e71c5d5f220593f",
+          "title": "Initialize RailScope public beta repository"
+        }
+      ]
+    },
     {
       "name": "BriefAgent",
       "url": "https://github.com/divyeshsonawane18-commits/BriefAgent",
