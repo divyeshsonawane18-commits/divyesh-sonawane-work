@@ -44,6 +44,14 @@ main{padding:28px 28px 42px;min-width:0}.crumb{font-size:13px;color:var(--muted)
 <div class="footer"><span>Engineering Atlas · December 2026.</span><span>•</span><span>Code maps use pinned GitHub revisions. Product maps describe user journeys and design decisions.</span></div>
 </main>
 </div>
-<script src="data.js?v=6"></script><script src="app.js?v=6"></script>
+<script src="data.js?v=6"></script><script>
+// Some media viewers remove fragments. Resolve project links before the map starts.
+const routeParams = new URLSearchParams(location.search);
+const linkedMap = routeParams.get('project') ||
+  (routeParams.get('v') === '53157a2' ? 'funlearn' : '');
+if (!location.hash && linkedMap && projects.some(item => item.id === linkedMap)) {
+  history.replaceState(null, '', location.pathname + location.search + '#' + linkedMap);
+}
+</script><script src="app.js?v=6"></script>
 </body>
 </html>
