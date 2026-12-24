@@ -3,7 +3,7 @@ const node=(id,title,kind,desc,file,line,x,y,extra={})=>({id,title,kind,desc,fil
 const edge=(from,to,label='',optional=false)=>({from,to,label,optional});
 const projects=[
 {
- id:'overview',name:'Engineering atlas',tag:'Portfolio overview',summary:'Four public engineering projects. Explore their system boundaries, source-backed flows and the evaluation feedback loop.',repo:'',version:'Featured projects',snapshot:'Public GitHub profile README',stack:['Python 3.10+','CLI applications','Optional Claude SDK'],metrics:[['4','Featured projects'],['1','Direct repo integration'],['0','Private repos included']],nodes:[
+ id:'overview',name:'Engineering atlas',tag:'Portfolio overview',summary:'Explore four code walkthroughs and two product designs. Select a project to follow a request or try a worked example.',repo:'',version:'Featured projects',snapshot:'Public code and product walkthroughs',stack:['Python 3.10+','CLI applications','Optional Claude SDK'],metrics:[['6','Featured projects'],['4','Code maps'],['2','Product maps']],nodes:[
  node('input','Email thread','input','Fictional pharma briefing conversation.','samples/thread_email.txt',null,0,0,{repo:'BriefAgent'}),
  node('brief','BriefAgent','agent','Converts unstructured briefing emails into validated briefs; uses confidence-based field routing and a human confirmation loop.','briefagent/agent.py',135,1,0,{repo:'BriefAgent',action:'brief'}),
  node('output','Structured brief','output','JSON or Markdown output with fields, missing requirements and completeness.','briefagent/agent.py',107,2,0,{repo:'BriefAgent'}),
@@ -14,7 +14,7 @@ const projects=[
  node('jatra','Jatra','agent','A planner coordinates four specialists against a local destination catalogue.','jatra/agents.py',179,1,2,{repo:'Jatra',action:'jatra'}),
  node('plan','Itinerary + trace','output','Trip plan with estimated cost, warnings and an inspectable agent trace.','jatra/agents.py',59,2,2,{repo:'Jatra'}),
  node('rail','RailScope','logic','Independent live train radar beta; provider discovery, caching and quota-aware polling.','projects/RailScope/README.md',1,1,3,{repo:'divyesh-sonawane-work',action:'rail'})
- ],edges:[edge('input','brief'),edge('brief','output'),edge('golden','eval'),edge('brief','eval','predictions'),edge('eval','review'),edge('request','jatra'),edge('jatra','plan')],flow:['input','brief','eval','review'],notes:[['BriefAgent ↔ AgentEvalLab','The adapter imports BriefingAgent and includes accepted and confirmation-pending fields in the predictions. The evaluation repository has an optional package dependency on BriefAgent.'],['Jatra is independent','No code-level dependency between Jatra and the briefing projects was found in the reviewed files.'],['Scope','The atlas covers the four projects featured in your public GitHub profile README; it does not expose private repositories or claim that prototype data is production data.']]
+ ],edges:[edge('input','brief'),edge('brief','output'),edge('golden','eval'),edge('brief','eval','predictions'),edge('eval','review'),edge('request','jatra'),edge('jatra','plan')],flow:['input','brief','eval','review'],notes:[['BriefAgent ↔ AgentEvalLab','The adapter imports BriefingAgent and includes accepted and confirmation-pending fields in the predictions. The evaluation repository has an optional package dependency on BriefAgent.'],['Jatra is independent','No code-level dependency between Jatra and the briefing projects was found in the reviewed files.'],['Scope','TrainMap India and FunLearn with Tara have product walkthroughs. RailScope remains a separate snapshot of the earlier radar code.']]
 },
 {
  id:'brief',name:'BriefAgent',tag:'Confidence-routed extraction',repo:'BriefAgent',version:'Package v0.1.0',snapshot:'main · Python source and README',summary:'Transform a messy email thread into the right briefing form, then resolve uncertain and missing values instead of inventing them.',stack:['Python','Dataclasses','Rule extraction','Optional Anthropic SDK'],metrics:[['3','Asset forms'],['3','Confidence bands'],['2','Output formats']],nodes:[
@@ -77,3 +77,322 @@ const projects=[
 const kinds={input:['Input','#7da7ff','IN'],interface:['Interface','#91a7c9','CLI'],agent:['Orchestrator / agent','#6ae7c5','AI'],logic:['Logic','#b3a7ff','FN'],data:['Data','#e8b478','DB'],human:['Human review','#f290ab','H'],external:['External API','#f3cb73','API'],output:['Output','#8ce3af','OUT']};
 
 const reviewedRevisions = {"divyesh-sonawane-work":"11a114a5427f1da4dbbcdd3057e43f328b79b2d2","BriefAgent":"2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444","Jatra":"8941859cc991e664de9d8ffc76e0cc5e87bafbd5","AgentEvalLab":"f15836cbd6b954de0264daf92480aeafe8ad0012"};
+
+const productMaps=[
+  {
+    "id": "trainmap",
+    "name": "TrainMap India",
+    "tag": "Rail discovery",
+    "version": "Public beta",
+    "summary": "How do you tell a passenger where a train is when the last report is already several minutes old? Follow the map from a train search to a labelled position.",
+    "repo": "",
+    "caseUrl": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/TrainMapIndia/README.md",
+    "site": "https://trainmapindia.com/",
+    "snapshot": "A report places a train at a station at 10:05. At 10:12 that observation is seven minutes old. Any later position inferred along the route is an estimate.",
+    "stack": [
+      "Map interface",
+      "Railway data",
+      "Guest access"
+    ],
+    "metrics": [
+      [
+        "2",
+        "Position types"
+      ],
+      [
+        "1",
+        "Map view"
+      ],
+      [
+        "0",
+        "Logins to browse"
+      ]
+    ],
+    "nodes": [
+      {
+        "id": "search",
+        "title": "Train search",
+        "kind": "input",
+        "desc": "A traveller searches for a train or browses the map as a guest.",
+        "file": "Train search",
+        "x": 0,
+        "y": 0,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/TrainMapIndia/README.md#train-search"
+      },
+      {
+        "id": "run",
+        "title": "Train selection",
+        "kind": "interface",
+        "desc": "Select a service to inspect. A train number alone can refer to departures on different days.",
+        "file": "Train selection",
+        "x": 1,
+        "y": 0,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/TrainMapIndia/README.md#train-selection"
+      },
+      {
+        "id": "report",
+        "title": "Status report",
+        "kind": "data",
+        "desc": "The available railway report gives the map a place and a time to work from. Reports may be delayed or missing.",
+        "file": "Status report",
+        "x": 2,
+        "y": 0,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/TrainMapIndia/README.md#status-report"
+      },
+      {
+        "id": "display",
+        "title": "Map and details",
+        "kind": "output",
+        "desc": "The passenger can inspect the marker and its position type before deciding how much to rely on it.",
+        "file": "Map and details",
+        "x": 0,
+        "y": 1,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/TrainMapIndia/README.md#map-and-details"
+      },
+      {
+        "id": "position",
+        "title": "Position label",
+        "kind": "logic",
+        "desc": "A reported location describes a past observation. An estimate describes where the service may be between observations. Neither is a continuous GPS fix.",
+        "file": "Position label",
+        "x": 1,
+        "y": 1,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/TrainMapIndia/README.md#position-label"
+      },
+      {
+        "id": "age",
+        "title": "Report age",
+        "kind": "logic",
+        "desc": "Compare the report time with the viewing time. A screen refresh does not make an old observation new.",
+        "file": "Report age",
+        "x": 2,
+        "y": 1,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/TrainMapIndia/README.md#report-age"
+      },
+      {
+        "id": "saved",
+        "title": "Saved trains",
+        "kind": "data",
+        "desc": "Saving a train is a separate, signed-in action. Guests can keep browsing without an account.",
+        "file": "Saved trains",
+        "x": 0,
+        "y": 2,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/TrainMapIndia/README.md#saved-trains"
+      }
+    ],
+    "edges": [
+      {
+        "from": "search",
+        "to": "run",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "run",
+        "to": "report",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "report",
+        "to": "age",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "age",
+        "to": "position",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "position",
+        "to": "display",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "display",
+        "to": "saved",
+        "label": "Save",
+        "optional": true
+      }
+    ],
+    "flow": [
+      "search",
+      "run",
+      "report",
+      "age",
+      "position",
+      "display"
+    ],
+    "notes": [
+      [
+        "Example journey",
+        "A report places a train at a station at 10:05. At 10:12 that observation is seven minutes old. Any later position inferred along the route is an estimate."
+      ],
+      [
+        "What I prioritised",
+        "I kept exploration open to guests and separated saving from browsing. That lets a passenger check one train without creating an account."
+      ],
+      [
+        "From RailScope to TrainMap",
+        "RailScope documents the earlier radar implementation. This map follows the passenger experience in TrainMap India. Coverage varies by service."
+      ]
+    ]
+  },
+  {
+    "id": "funlearn",
+    "name": "FunLearn with Tara",
+    "tag": "Interactive learning",
+    "version": "Private beta",
+    "summary": "What makes two fractions equivalent? Follow a Class 6 learner as they change the number of equal parts, compare the shaded area and try again.",
+    "repo": "",
+    "caseUrl": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/FunLearnWithTara/README.md",
+    "site": null,
+    "snapshot": "Shade two of four equal parts. Split each part in two. Count the shaded parts again. The same area now covers four of eight parts.",
+    "stack": [
+      "Class 6",
+      "Visual maths",
+      "Interactive lessons"
+    ],
+    "metrics": [
+      [
+        "3",
+        "Subjects in review"
+      ],
+      [
+        "8",
+        "Concept drafts"
+      ],
+      [
+        "1",
+        "Worked example"
+      ]
+    ],
+    "nodes": [
+      {
+        "id": "challenge",
+        "title": "Fraction challenge",
+        "kind": "input",
+        "desc": "A learner starts with two shaded parts out of four. The challenge is to show the same amount using a different number of equal parts.",
+        "file": "Fraction challenge",
+        "x": 0,
+        "y": 0,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/FunLearnWithTara/README.md#fraction-challenge"
+      },
+      {
+        "id": "controls",
+        "title": "Fraction controls",
+        "kind": "interface",
+        "desc": "Change the denominator to repartition the whole. Adjust the numerator to choose how many parts are shaded.",
+        "file": "Fraction controls",
+        "x": 1,
+        "y": 0,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/FunLearnWithTara/README.md#fraction-controls"
+      },
+      {
+        "id": "limits",
+        "title": "Value bounds",
+        "kind": "logic",
+        "desc": "Keep the number of shaded parts between zero and the total. The denominator ranges from 2 to 12 in this activity.",
+        "file": "Value bounds",
+        "x": 2,
+        "y": 0,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/FunLearnWithTara/README.md#value-bounds"
+      },
+      {
+        "id": "retry",
+        "title": "Try another ratio",
+        "kind": "human",
+        "desc": "Try three sixths or five tenths. Explain what stays the same as the number of pieces changes.",
+        "file": "Try another ratio",
+        "x": 0,
+        "y": 1,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/FunLearnWithTara/README.md#try-another-ratio"
+      },
+      {
+        "id": "compare",
+        "title": "Compare areas",
+        "kind": "logic",
+        "desc": "Compare the shaded share against one half. Four eighths cover the same share as two quarters, even though there are twice as many pieces.",
+        "file": "Compare areas",
+        "x": 1,
+        "y": 1,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/FunLearnWithTara/README.md#compare-areas"
+      },
+      {
+        "id": "visual",
+        "title": "Shaded model",
+        "kind": "output",
+        "desc": "Show the selected share visually. For two eighths, the shaded area is now a quarter of the whole.",
+        "file": "Shaded model",
+        "x": 2,
+        "y": 1,
+        "doc": "https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/blob/main/projects/FunLearnWithTara/README.md#shaded-model"
+      }
+    ],
+    "edges": [
+      {
+        "from": "challenge",
+        "to": "controls",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "controls",
+        "to": "limits",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "limits",
+        "to": "visual",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "visual",
+        "to": "compare",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "compare",
+        "to": "retry",
+        "label": "",
+        "optional": false
+      },
+      {
+        "from": "retry",
+        "to": "challenge",
+        "label": "Repeat",
+        "optional": true
+      }
+    ],
+    "flow": [
+      "challenge",
+      "controls",
+      "limits",
+      "visual",
+      "compare",
+      "retry"
+    ],
+    "notes": [
+      [
+        "Try it on paper",
+        "Shade two of four equal parts. Split each part in two. Count the shaded parts again. The same area now covers four of eight parts."
+      ],
+      [
+        "What I wanted to test",
+        "Can a learner explain why the numerator and denominator must change together? Moving a control is only the first step."
+      ],
+      [
+        "Review scope",
+        "The private beta contains selected activities in maths, science and social science. The public walkthrough illustrates one lesson. It contains no learner records or sign-in links."
+      ]
+    ]
+  }
+];
+projects.splice(1,0,...productMaps);
+productMaps.forEach((m,i)=>projects[0].nodes.push(node(m.id,m.name,'interface',m.summary,'Product walkthrough',null,i*2,3,{doc:m.caseUrl,action:m.id})));
