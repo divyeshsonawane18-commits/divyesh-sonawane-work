@@ -235,7 +235,7 @@ footer{padding-top:62px}footer .links{gap:18px}
 @media(max-width:370px){.intro .links{gap:12px}.intro .link{font-size:12px}.intro .link svg{display:none}.intro .pill{padding:12px 14px}.switch{gap:12px}.switch button{font-size:13px}.sim{padding:17px}.top .pill{padding:9px 12px}.footerline{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-.atlas-banner{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 26px;margin:0 0 22px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--paper)}.atlas-banner h3{font-size:24px;line-height:1.2;margin:7px 0}.atlas-banner p{margin:0;max-width:650px;color:var(--soft);font-size:15px}.atlas-banner .pill{flex-shrink:0}.atlas-banner .eyebrow{font-size:11px}@media(max-width:640px){.atlas-banner{align-items:flex-start;flex-direction:column;padding:20px;gap:14px}.atlas-banner .pill{margin:0}}
+.atlas-banner{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 26px;margin:0 0 22px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--paper)}.atlas-banner h3{font-size:24px;line-height:1.2;margin:7px 0}.atlas-banner p{margin:0;max-width:650px;color:var(--soft);font-size:15px}.atlas-banner p a{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:3px}.atlas-banner .pill{flex-shrink:0}.atlas-banner .eyebrow{font-size:11px}@media(max-width:640px){.atlas-banner{align-items:flex-start;flex-direction:column;padding:20px;gap:14px}.atlas-banner .pill{margin:0}}
 </style>
 </head>
 <body id="top">
@@ -287,8 +287,8 @@ footer{padding-top:62px}footer .links{gap:18px}
 <section class="tint block" id="projects" aria-labelledby="ph"><div class="wrap">
 <div class="between sectop"><div><div class="eyebrow">02 / Independent projects</div><h2 id="ph">What I’m building</h2></div>
 <div class="status" id="health"><span class="dot"></span><span id="source" role="status">GitHub snapshot · 21 Dec 2026</span><button class="round" id="refresh" aria-label="Refresh GitHub data"><svg><use href="#spin"/></svg></button></div></div>
-<div class="stats"><div class="stat"><b id="apps">3</b> Projects</div><div class="stat"><b id="features">9</b> Features</div><div class="stat"><b id="commits">3</b> Commits</div><button id="counthelp">How I count</button></div>
-<div class="atlas-banner" aria-label="Engineering Atlas"><div><span class="eyebrow">Explore the code</span><h3>Engineering Atlas</h3><p>Follow a train report in TrainMap India or explore equivalent fractions in FunLearn with Tara. Inspect the code behind BriefAgent, Jatra, AgentEvalLab and RailScope.</p></div><a class="pill" href="architecture/">Explore architecture</a></div>
+<div class="stats"><div class="stat"><b id="apps">5</b> Projects</div><div class="stat"><b id="features">12</b> Features</div><div class="stat"><b id="commits">6</b> Commits</div><button id="counthelp">How I count</button></div>
+<div class="atlas-banner" aria-label="Engineering Atlas"><div><span class="eyebrow">Explore the code</span><h3>Engineering Atlas</h3><p><a href="architecture/?project=simulator">Trace a Mumbai local departure in Indian Train Simulator</a>. Follow a train report in TrainMap India or explore a lesson in FunLearn with Tara. Inspect BriefAgent, Jatra, AgentEvalLab and RailScope.</p></div><a class="pill" href="architecture/">Explore architecture</a></div>
 <div id="grid" class="cards"></div><button id="moreProjects" class="link under" hidden style="margin:22px auto 0">Show all projects</button>
 <div class="log"><div class="between"><h3>Build log</h3><div id="tabs" role="group" aria-label="Filter build log">
 <button aria-pressed="true">All</button><button aria-pressed="false">Projects</button><button aria-pressed="false">Features</button><button aria-pressed="false">Commits</button></div></div>
@@ -391,6 +391,15 @@ const seed=originData.map(([name,sha,sec,desc,tags,features])=>{
  return {name,desc,tags,url,time,features:features.map(title=>({title,time,url:url+'#readme'})),commits:[{time,title:'Initial release',url:url+'/commit/'+sha}]}
 });
 const railScopeProject={"name":"RailScope","desc":"A public live train radar beta for Western Railway: 48 discovery hubs, searchable map, coach formation and quota-aware API caching.","tags":["JavaScript","Cloudflare Workers","RailCore API"],"url":"https://github.com/divyeshsonawane18-commits/RailScope","time":"2026-12-23T06:27:00Z","features":[{"title":"Live train radar","time":"2026-12-23T06:27:00Z","url":"https://railscope-western-railway.honedgame128.chatgpt.site"},{"title":"Durable cache and data health","time":"2026-12-23T06:27:00Z","url":"https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/tree/11a114a5427f1da4dbbcdd3057e43f328b79b2d2/projects/RailScope"},{"title":"Coach formation and autocomplete","time":"2026-12-23T06:27:00Z","url":"https://railscope-western-railway.honedgame128.chatgpt.site"}],"commits":[{"time":"2026-12-23T06:27:00Z","title":"RailScope source snapshot","url":"https://github.com/divyeshsonawane18-commits/divyesh-sonawane-work/commit/11a114a5427f1da4dbbcdd3057e43f328b79b2d2"}]};
+const simulatorProject={
+ name:'Indian-Train-Simulator',title:'Indian Train Simulator',
+ desc:'Drive a 12-car Mumbai local across 25 stations. Manage boarding, brake release and power, then try the same run in monsoon rain.',
+ tags:['JavaScript','Three.js','WebGL'],url:base+'/Indian-Train-Simulator',time:'2026-12-25T09:57:18Z',features:[],
+ commits:[
+  {title:'Publish RailPilot India Beta 10 with Mumbai local, Vande Bharat and Gujarat Express',time:'2026-12-25T10:11:49Z',url:base+'/Indian-Train-Simulator/commit/62502c38b410863d3eb840144413e89636fe1c7d'},
+  {title:'Initial commit',time:'2026-12-25T09:57:18Z',url:base+'/Indian-Train-Simulator/commit/8d65503e7069ad15bd96e4fbd631748a048b6cee'}
+ ]
+};
 const clean=s=>(s||'').split(/\r?\n/)[0].trim().slice(0,180);
 const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 function eligible(repo){
@@ -434,6 +443,7 @@ function unique(data){
  const found=new Map();for(const p of data.flat()){const k=key(p.name);if(!found.has(k)||p.commits.length)found.set(k,p)}return [...found.values()]
 }
 const fmtDay=d=>new Date(d).toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'});
+const simMark='<g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="6" width="38" height="43" rx="10"/><rect x="18" y="15" width="28" height="16" rx="3"/><path d="M32 15v16M27 11h10M22 49l-9 10m29-10 9 10M18 54h28"/><circle cx="22" cy="40" r="3"/><circle cx="42" cy="40" r="3"/></g>';
 const marks=[
  '<g transform="rotate(-28 32 32)">'+[0,1,2,3,4,5].map(i=>'<ellipse cx="'+(18+i*5.5)+'" cy="32" rx="12" ry="23"/>').join('')+'</g>',
  [0,1,2,3,4].map(i=>'<path d="M6 '+(17+i*7)+' l26 -12 26 12 -26 12z"/>').join(''),
@@ -441,12 +451,14 @@ const marks=[
  [0,1,2,3].map(i=>'<rect x="'+(6+i*5)+'" y="'+(6+i*5)+'" width="36" height="36" rx="5"/>').join('')];
 let projects=seed,filter='All',limit=5,expanded=false;
 function display(){
- projects=[railScopeProject,...projects.filter(p=>p.name!=='RailScope')];
+ const current=projects.find(p=>p.name===simulatorProject.name);
+ const sim={...simulatorProject,features:current?.features||[],commits:current?.commits?.length?current.commits:simulatorProject.commits};
+ projects=[sim,railScopeProject,...projects.filter(p=>p.name!==sim.name&&p.name!=='RailScope')];
  const features=projects.flatMap(p=>p.features),commits=projects.flatMap(p=>p.commits);
  $('apps').textContent=projects.length;$('features').textContent=features.length;$('commits').textContent=commits.length;
  $('grid').innerHTML=projects.slice(0,expanded?undefined:3).map((p,i)=>{
  const ix=seed.findIndex(x=>x.name===p.name);
- return '<button class="project" data-project="'+i+'"><span class="between"><svg class="artmark" viewBox="0 0 64 64" aria-hidden="true">'+marks[ix<0?3:ix]+'</svg><span class="round">'+icon('right')+'</span></span><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><span class="chips">'+p.tags.map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+'</span></button>'
+ return '<button class="project" data-project="'+i+'"><span class="between"><svg class="artmark" viewBox="0 0 64 64" aria-hidden="true">'+(p.name===simulatorProject.name?simMark:marks[ix<0?3:ix])+'</svg><span class="round">'+icon('right')+'</span></span><h3>'+esc(p.title||p.name)+'</h3><p>'+esc(p.desc)+'</p><span class="chips">'+p.tags.map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+'</span></button>'
  }).join('');
  $('moreProjects').hidden=projects.length<=3;$('moreProjects').textContent=expanded?'Show fewer projects':'View all '+projects.length+' projects';
  renderLog();
@@ -455,17 +467,19 @@ $('moreProjects').onclick=()=>{expanded=!expanded;display()};
 $('grid').onclick=e=>{let item=e.target.closest('[data-project]');if(item)projectDetail(projects[Number(item.dataset.project)])};
 function projectDetail(p){
  const detail={
+ 'Indian-Train-Simulator':'<h4>Why does a train wait after brake release?</h4><p>I separated brake release from acceleration. The train stays at zero power until the driver applies traction. Try it at Mumbai Central or switch cabs during the Kelve Road overtake.</p><div class="links">'+link('https://railpilot-surat-beta.honedgame128.chatgpt.site/?drive=local','Drive the Mumbai local','pill')+link('https://railpilot-surat-beta.honedgame128.chatgpt.site/?drive=pass','Try the overtake')+'</div>',
  RailScope:'<h4>Public beta</h4><p>Designed and deployed a train radar with station-reference filtering, 48 discovery hubs, report freshness and shared API quota guards. Coverage is partial; exact GPS and five-minute updates are not guaranteed.</p>'+link('https://railscope-western-railway.honedgame128.chatgpt.site','Open live beta','pill'),
  AgentEvalLab:'<h4>Two bugs, three field errors</h4><p>BriefAgent missed two dates formatted as “March 3rd, 2027” and kept a request for 10 slides after the client changed it to 14. Fixing both issues improved field F1 by 2.8 percentage points.</p><table><tr><th>Metric</th><th>v0.1</th><th>v0.2</th></tr><tr><td>Precision</td><td>97.2%</td><td>98.6%</td></tr><tr><td>Recall</td><td>94.5%</td><td>98.6%</td></tr><tr><td>Field F1</td><td>95.8%</td><td>98.6%</td></tr></table><p>These are 84 field checks on eight fictional briefs used during development. The remaining error involved Germany and Spain. At 55% confidence the agent asked for confirmation.</p>'+link(base+'/AgentEvalLab/tree/main/examples','Compare the runs'),
  BriefAgent:'<h4>One question at a time</h4><p>For a thread mentioning Germany now and Spain later, the agent selected Spain at 55% confidence. It asked for confirmation, so the requester could correct it before handoff.</p><p>The offline rules work without an API key. There is also an optional Claude integration. All examples are fictional.</p>'+link(base+'/BriefAgent/tree/main/samples','Read sample threads'),
  Jatra:'<h4>What if the trip costs too much?</h4><p>The planner tries a lower travel tier and can remove costly stops. If the revised plan still exceeds the budget, it tells the traveller. A trace records how it made each decision.</p><p>The sample catalogue covers Jaipur, Goa and Udaipur. Prices are estimates and the tool makes no bookings.</p>'+link(base+'/Jatra/blob/main/tests/test_agents.py','Read the planning tests')
  };
- openPanel('Independent project',p.name,'<p>'+esc(p.desc)+'</p>'+(Object.hasOwn(detail,p.name)?detail[p.name]:'')+(p.features.length?'<h4>Features</h4><div class="chips">'+p.features.map(f=>'<a target="_blank" rel="noopener" class="chip" href="'+esc(f.url)+'">'+esc(f.title)+' ↗</a>').join('')+'</div>':'')+'<div class="links">'+link(p.url,'Explore on GitHub','pill')+({BriefAgent:'brief',Jatra:'jatra',AgentEvalLab:'eval',RailScope:'rail'}[p.name]?'<a class="link" href="architecture/#'+{BriefAgent:'brief',Jatra:'jatra',AgentEvalLab:'eval',RailScope:'rail'}[p.name]+'">Explore architecture</a>':'')+'</div>');
+ const architecture={BriefAgent:'architecture/#brief',Jatra:'architecture/#jatra',AgentEvalLab:'architecture/#eval',RailScope:'architecture/#rail','Indian-Train-Simulator':'architecture/?project=simulator'};
+ openPanel('Independent project',p.title||p.name,'<p>'+esc(p.desc)+'</p>'+(Object.hasOwn(detail,p.name)?detail[p.name]:'')+(p.features.length?'<h4>Features</h4><div class="chips">'+p.features.map(f=>'<a target="_blank" rel="noopener" class="chip" href="'+esc(f.url)+'">'+esc(f.title)+' ↗</a>').join('')+'</div>':'')+'<div class="links">'+link(p.url,'Explore on GitHub','pill')+(Object.hasOwn(architecture,p.name)?'<a class="link" href="'+architecture[p.name]+'">Explore architecture</a>':'')+'</div>');
 }
 function renderLog(){
  const rows=[];
  for(const p of projects){
-  rows.push({name:p.name,kind:'Project',title:p.name,time:p.time,url:p.url});
+  rows.push({name:p.title||p.name,kind:'Project',title:p.title||p.name,time:p.time,url:p.url});
   p.features.forEach(f=>rows.push({...f,kind:'Feature',name:p.name}));
   p.commits.forEach(c=>rows.push({...c,kind:'Commit',name:p.name}));
  }
@@ -503,7 +517,7 @@ function fallback(feed){
    state('GitHub sync · '+fmtDay(feed.at),true);
    try{saved=feed;localStorage.setItem(cacheKey,JSON.stringify(feed))}catch{}
  }else if(saved){projects=sortedProjects(saved.data);display();state('Saved · '+fmtDay(saved.at))}
- else state('GitHub snapshot · 21 Dec 2026')
+ else state('GitHub snapshot · 25 Dec 2026')
 }
 
 try{saved=JSON.parse(localStorage.getItem(cacheKey));if(valid(saved)){projects=saved.data;state('Saved · '+fmtDay(saved.at))}else saved=null}catch{saved=null}

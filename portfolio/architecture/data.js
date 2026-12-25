@@ -3,7 +3,7 @@ const node=(id,title,kind,desc,file,line,x,y,extra={})=>({id,title,kind,desc,fil
 const edge=(from,to,label='',optional=false)=>({from,to,label,optional});
 const projects=[
 {
- id:'overview',name:'Engineering atlas',tag:'Portfolio overview',summary:'Explore four code walkthroughs and two product designs. Select a project to follow a request or try a worked example.',repo:'',version:'Featured projects',snapshot:'Public code and product walkthroughs',stack:['Python 3.10+','CLI applications','Optional Claude SDK'],metrics:[['6','Featured projects'],['4','Code maps'],['2','Product maps']],nodes:[
+ id:'overview',name:'Engineering atlas',tag:'Portfolio overview',summary:'Explore five code walkthroughs and two product designs. Choose a project to trace a decision, from a Mumbai local leaving the platform to an agent reviewing a brief.',repo:'',version:'Featured projects',snapshot:'Public code and product walkthroughs',stack:['Python','JavaScript','Browser simulation','AI agents'],metrics:[['7','Featured projects'],['5','Code maps'],['2','Product maps']],nodes:[
  node('input','Email thread','input','Fictional pharma briefing conversation.','samples/thread_email.txt',null,0,0,{repo:'BriefAgent'}),
  node('brief','BriefAgent','agent','Converts unstructured briefing emails into validated briefs; uses confidence-based field routing and a human confirmation loop.','briefagent/agent.py',135,1,0,{repo:'BriefAgent',action:'brief'}),
  node('output','Structured brief','output','JSON or Markdown output with fields, missing requirements and completeness.','briefagent/agent.py',107,2,0,{repo:'BriefAgent'}),
@@ -13,7 +13,8 @@ const projects=[
  node('request','Travel request','input','Plain-language trip request with destination, people, dates, interests and budget.','jatra/agents.py',95,0,2,{repo:'Jatra'}),
  node('jatra','Jatra','agent','A planner coordinates four specialists against a local destination catalogue.','jatra/agents.py',179,1,2,{repo:'Jatra',action:'jatra'}),
  node('plan','Itinerary + trace','output','Trip plan with estimated cost, warnings and an inspectable agent trace.','jatra/agents.py',59,2,2,{repo:'Jatra'}),
- node('rail','RailScope','logic','Independent live train radar beta; provider discovery, caching and quota-aware polling.','projects/RailScope/README.md',1,1,3,{repo:'divyesh-sonawane-work',action:'rail'})
+ node('rail','RailScope','logic','Independent live train radar beta; provider discovery, caching and quota-aware polling.','projects/RailScope/README.md',1,1,3,{repo:'divyesh-sonawane-work',action:'rail'}),
+ node('simulator','Indian Train Simulator','logic','Trace a Virar local from boarding to its first acceleration. The browser runs the physics and renders the train.','dist/app.js',200,1,4,{repo:'Indian-Train-Simulator',action:'simulator'})
  ],edges:[edge('input','brief'),edge('brief','output'),edge('golden','eval'),edge('brief','eval','predictions'),edge('eval','review'),edge('request','jatra'),edge('jatra','plan')],flow:['input','brief','eval','review'],notes:[['BriefAgent ↔ AgentEvalLab','The adapter imports BriefingAgent and includes accepted and confirmation-pending fields in the predictions. The evaluation repository has an optional package dependency on BriefAgent.'],['Jatra is independent','No code-level dependency between Jatra and the briefing projects was found in the reviewed files.'],['Scope','TrainMap India and FunLearn with Tara have product walkthroughs. RailScope remains a separate snapshot of the earlier radar code.']]
 },
 {
@@ -76,7 +77,7 @@ const projects=[
 ];
 const kinds={input:['Input','#7da7ff','IN'],interface:['Interface','#91a7c9','CLI'],agent:['Orchestrator / agent','#6ae7c5','AI'],logic:['Logic','#b3a7ff','FN'],data:['Data','#e8b478','DB'],human:['Human review','#f290ab','H'],external:['External API','#f3cb73','API'],output:['Output','#8ce3af','OUT']};
 
-const reviewedRevisions = {"divyesh-sonawane-work":"11a114a5427f1da4dbbcdd3057e43f328b79b2d2","BriefAgent":"2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444","Jatra":"8941859cc991e664de9d8ffc76e0cc5e87bafbd5","AgentEvalLab":"f15836cbd6b954de0264daf92480aeafe8ad0012"};
+const reviewedRevisions = {"Indian-Train-Simulator":"62502c38b410863d3eb840144413e89636fe1c7d","divyesh-sonawane-work":"11a114a5427f1da4dbbcdd3057e43f328b79b2d2","BriefAgent":"2784ec2fda56ed5ed1eaa783a4c66ff1c25ef444","Jatra":"8941859cc991e664de9d8ffc76e0cc5e87bafbd5","AgentEvalLab":"f15836cbd6b954de0264daf92480aeafe8ad0012"};
 
 const productMaps=[
   {
@@ -394,5 +395,33 @@ const productMaps=[
     ]
   }
 ];
-projects.splice(1,0,...productMaps);
+const simulatorMap={
+ id:'simulator', name:'Indian Train Simulator', tag:'Mumbai local in 3D', repo:'Indian-Train-Simulator',
+ version:'RailPilot India · Beta 10', reviewed:'25 Dec 2026',
+ demo:'https://railpilot-surat-beta.honedgame128.chatgpt.site/?drive=local',
+ summary:'Why does the Virar local stay still when you release the brake? Follow a departure from Mumbai Central and see how a 10% power request turns into motion.',
+ snapshot:'Try it in the cab. Finish boarding, close the doors and release the brake. The speed stays at zero. Tap Power + once and watch the speedometer rise.',
+ traceLabel:'Trace a Mumbai Central departure',
+ stack:['JavaScript','Three.js','WebGL 2','Canvas'],
+ metrics:[['25','Local stations'],['56 km','Mumbai Central to Virar'],['16','Test files']],
+ nodes:[
+  node('prep','Raise pantograph','input','Raise the roof collector, wait two seconds for contact and close the main breaker. Until then, the cab rejects power commands.','dist/power-prep.js',7,0,0),
+  node('doors','Board passengers','logic','Open the platform doors. Passengers board and alight while the train waits. The doors can only close after the boarding timer finishes.','dist/station-ops.js',32,1,0),
+  node('release','Release brake','input','With the doors shut, Release brake clears the hold and sets power to zero. A second tap still leaves the train on the platform.','dist/app.js',205,2,0),
+  node('power','Apply power','input','Power + requests the first 10% of traction. The game checks the breaker, doors and brake again before passing the command to the train.','dist/beta.js',227,2,1),
+  node('motion','Train motion','logic','Each step blends the requested effort with resistance, grip and speed limits. The engine updates acceleration first, then speed and distance.','dist/local.js',102,1,1),
+  node('render','Render view','output','The chosen camera reads the new train position. The game draws the scene in WebGL and can fall back to Canvas if rendering fails.','dist/app.js',473,0,1),
+  node('hud','Cab display','output','Once the train moves, the starting controls fold away. The compact display shows speed, the current limit and the driver’s power or brake setting.','dist/drive-hud.js',21,0,2),
+  node('route','Route limits','data','The local route includes 25 stations and changing speed limits. The model anticipates lower limits at junctions and near the creek crossings.','dist/local.js',9,1,2),
+  node('checks','Control tests','data','A test replays boarding, repeated brake release and the first power command. It checks that the train waits for the driver and then responds to 10% power.','tests/manual-controls.test.cjs',80,2,2)
+ ],
+ edges:[edge('prep','doors'),edge('doors','release'),edge('release','power'),edge('power','motion'),edge('motion','render'),edge('render','hud'),edge('route','motion'),edge('checks','power','tests',true)],
+ flow:['prep','doors','release','power','motion','render','hud'],
+ notes:[
+  ['A separate decision to move','The driver can release the brake and wait for a clear platform. Even driving assistance waits for the first power input.'],
+  ['Why rain changes the drive','In rain the simulated wheels have less grip. The same power setting produces gentler acceleration, and the driver needs more room to stop.'],
+  ['Try another view','Switch from the cab to a passenger seat or the station platform. Each camera follows the same train. The station order follows the Western Line, with track geometry and signals simplified for play.']
+ ]
+};
+projects.splice(1,0,simulatorMap,...productMaps);
 productMaps.forEach((m,i)=>projects[0].nodes.push(node(m.id,m.name,'interface',m.summary,'Product walkthrough',null,i*2,3,{doc:m.caseUrl,action:m.id})));

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="description" content="Explore the architecture of Divyesh Sonawane's featured public AI projects.">
+<meta name="color-scheme" content="dark"><meta name="description" content="Explore the architecture of Divyesh Sonawane's public projects, from AI agents to the Indian Train Simulator.">
 <title>Engineering Atlas · Divyesh Sonawane</title>
 <style>
 *{box-sizing:border-box} :root{--bg:#0b101a;--side:#101722;--surface:#131e2c;--surface2:#182536;--line:#28384a;--text:#edf3f9;--muted:#a1b1c4;--dim:#708298;--mint:#79e2ca;--violet:#aea1ff}
@@ -23,13 +23,15 @@ main{padding:28px 28px 42px;min-width:0}.crumb{font-size:13px;color:var(--muted)
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 
 .header-links{display:flex;gap:7px;align-items:center}.portfolio-return{border-color:#c04d2b;color:#ffd4c6;background:#39251f}.source-status{font-size:13px;color:var(--muted);margin:-8px 0 13px}.source-status.stale{color:#ffbf80}.source-status a{color:inherit;text-decoration:underline}.source-status .check{color:var(--mint)}@media(max-width:480px){.header-links{gap:4px}.header-links .profile{font-size:11px;padding:6px}.byline{font-size:10px}.brand{gap:7px}}
+.project-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}.project-actions a{justify-content:center}#demo-link[hidden]{display:none}#demo-link{background:var(--mint);color:var(--bg);border-color:var(--mint)}
+@media(max-width:700px){.project-actions{flex-flow:row wrap}.project-actions a{font-size:13px;padding:9px 11px}}
 </style>
 </head>
 <body>
 <header class="header"><div class="brand"><span class="mark" aria-hidden="true">⌘</span><div><div class="title">Engineering Atlas</div><div class="byline">Divyesh Sonawane · AI engineering portfolio</div></div></div><div class="header-links"><a class="profile portfolio-return" href="../">Portfolio</a><a class="profile" href="https://github.com/divyeshsonawane18-commits" target="_blank" rel="noopener">GitHub profile</a></div></header>
 <div class="shell">
-<aside class="nav"><div class="nav-title">Explore projects</div><nav class="project-nav" id="nav" aria-label="Project navigation"></nav><div class="side-callout"><strong>About this atlas</strong><p>Choose a component to see its role. Code maps link to source files. Product maps link to worked examples.</p><a href="https://github.com/divyeshsonawane18-commits/divyeshsonawane18-commits" target="_blank" rel="noopener">Profile project list</a></div><div class="tagline">Portfolio · 24 Dec 2026</div></aside>
-<main><div class="crumb">Portfolio / <span id="crumb"></span></div><div class="heading"><div><h1 id="heading"></h1><p id="summary"></p></div><a id="repo-link" class="repo-link" target="_blank" rel="noopener"></a></div>
+<aside class="nav"><div class="nav-title">Explore projects</div><nav class="project-nav" id="nav" aria-label="Project navigation"></nav><div class="side-callout"><strong>About this atlas</strong><p>Choose a component to see its role. Code maps link to source files. Product maps link to worked examples.</p><a href="https://github.com/divyeshsonawane18-commits/divyeshsonawane18-commits" target="_blank" rel="noopener">Profile project list</a></div><div class="tagline">Portfolio · 25 Dec 2026</div></aside>
+<main><div class="crumb">Portfolio / <span id="crumb"></span></div><div class="heading"><div><h1 id="heading"></h1><p id="summary"></p></div><div class="project-actions"><a id="demo-link" hidden class="repo-link" target="_blank" rel="noopener">Drive the Mumbai local ↗</a><a id="repo-link" class="repo-link" target="_blank" rel="noopener"></a></div></div>
 <div class="metadata" id="meta"></div><div class="source-status" id="source-status" role="status">Architecture reviewed 21 Dec 2026 · checking portfolio feed</div><section class="metrics" id="metrics" aria-label="Project facts"></section>
 <section class="workspace" aria-label="Interactive architecture explorer">
 <div class="graph-panel">
@@ -44,7 +46,7 @@ main{padding:28px 28px 42px;min-width:0}.crumb{font-size:13px;color:var(--muted)
 <div class="footer"><span>Engineering Atlas · December 2026.</span><span>•</span><span>Code maps use pinned GitHub revisions. Product maps describe user journeys and design decisions.</span></div>
 </main>
 </div>
-<script src="data.js?v=6"></script><script>
+<script src="data.js?v=7"></script><script>
 // Some media viewers remove fragments. Resolve project links before the map starts.
 const routeParams = new URLSearchParams(location.search);
 const linkedMap = routeParams.get('project') ||
@@ -52,6 +54,6 @@ const linkedMap = routeParams.get('project') ||
 if (!location.hash && linkedMap && projects.some(item => item.id === linkedMap)) {
   history.replaceState(null, '', location.pathname + location.search + '#' + linkedMap);
 }
-</script><script src="app.js?v=6"></script>
+</script><script src="app.js?v=7"></script>
 </body>
 </html>
